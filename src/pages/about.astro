@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import AboutGlyph, { type GlyphName } from "../components/AboutGlyph.astro";
-import AboutLayers from "../components/AboutLayers.astro";
+import AboutEcosystem from "../components/AboutEcosystem.astro";
 import cntl from "cntl";
 import bawakaraeng from "../assets/images/landscapes/handika-bawakaraeng.webp";
 import napu from "../assets/images/animals/inaturalist_615649674-napu.jpg";
@@ -124,37 +124,6 @@ const philosophy: Highlight[] = [
     glyph: "performance",
     title: "Performance by Design",
     body: "We make deliberate engineering choices to maximize performance, resource efficiency, and long-term maintainability, even when they require sophisticated technical solutions.",
-  },
-];
-
-const appLayers = [
-  {
-    number: "1",
-    title: "User interface",
-    tag: "Flutter",
-    accent: "teal",
-    body: "The screens, forms, maps, and controls shared across phones, tablets, and desktops, designed for clarity and low visual fatigue in the field.",
-  },
-  {
-    number: "2",
-    title: "Application workflows",
-    tag: "Dart",
-    accent: "teal",
-    body: "Coordinates data entry, validation, and relationships across sites, collecting events, specimens, and media without requiring a network connection.",
-  },
-  {
-    number: "3",
-    title: "Core engine",
-    tag: "Rust · NAHPU API",
-    accent: "gold",
-    body: "Handles computationally intensive tasks—Darwin Core exports, GIS conversions, PDF generation, archives, and upcoming on-device analytics—efficiently while conserving battery life.",
-  },
-  {
-    number: "4",
-    title: "Local storage",
-    tag: "SQLite & files",
-    accent: "teal",
-    body: "Keeps the project database, media, and backups directly on the device, ensuring offline reliability and straightforward handoff to institutional collections.",
   },
 ];
 
@@ -514,99 +483,26 @@ const plannedMilestones = timeline.filter((item) => !item.released);
         }
       </div>
 
-      <!-- Built in layers -->
+      <!-- Ecosystem -->
       <header class="nh-reveal mt-16 max-w-3xl">
-        <p class={kickerClasses}>Architecture</p>
-        <h2 class={titleClasses}>Built in layers</h2>
+        <p class={kickerClasses}>Ecosystem</p>
+        <h2 class={titleClasses}>One app, a family of tools</h2>
         <p class={leadClasses}>
-          Much like a layered cake—such as tres leches, where the sponge, milk
-          soak, and topping each serve a distinct role—NAHPU is structured into
-          separate layers that operate together as one application. We work
-          across every layer to maintain performance and efficiency, and this
-          clear separation supports interdisciplinary training.
+          We build an ecosystem to simplify modern fieldwork, NAHPU maintenance,
+          and interdisciplinary research and teaching.
         </p>
       </header>
 
-      <div
-        class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_1fr] lg:items-center"
-      >
-        <div
-          class="nh-reveal rounded-2xl border border-silver-tree-300/70 bg-silver-tree-50/80 p-5 sm:p-6 dark:border-silver-tree-700/70 dark:bg-silver-tree-950/50"
+      <div class="nh-reveal mt-8">
+        <AboutEcosystem />
+      </div>
+
+      <p class="nh-reveal mt-6 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
+        <a class={linkClasses} href="/en/contributing/">Become a contributor</a>
+        <a class={linkClasses} href="/en/contributing/code/architecture/"
+          >Technical architecture</a
         >
-          <AboutLayers />
-        </div>
-
-        <ol class="flex flex-col gap-3">
-          {
-            appLayers.map((layer, index) => (
-              <li
-                class="nh-reveal flex items-start gap-3.5 rounded-2xl border border-silver-tree-300/70 bg-silver-tree-50/70 p-4 dark:border-silver-tree-700/70 dark:bg-silver-tree-900/50"
-                style={`transition-delay: ${index * 60}ms`}
-              >
-                <span
-                  class={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                    layer.accent === "gold"
-                      ? "bg-golden-grass-600 text-white dark:bg-golden-grass-400 dark:text-golden-grass-950"
-                      : "bg-silver-tree-700 text-silver-tree-50 dark:bg-silver-tree-400 dark:text-silver-tree-950"
-                  }`}
-                >
-                  {layer.number}
-                </span>
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <h3 class="text-sm font-semibold text-silver-tree-950 dark:text-silver-tree-50">
-                      {layer.title}
-                    </h3>
-                    <span class="rounded-full bg-silver-tree-200/80 px-2 py-0.5 text-[11px] font-medium text-silver-tree-800 dark:bg-silver-tree-800 dark:text-silver-tree-200">
-                      {layer.tag}
-                    </span>
-                  </div>
-                  <p class="mt-1.5 text-sm leading-relaxed text-silver-tree-700 dark:text-silver-tree-300">
-                    {layer.body}
-                  </p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-
-      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <article class={cardClasses}>
-          <h3 class={cardTitleClasses}>
-            Performance and efficiency at every layer
-          </h3>
-          <p class={cardBodyClasses}>
-            We actively work on every layer—from interface responsiveness on
-            modest field hardware, to native processing in Rust, to how records
-            are stored on disk. Addressing efficiency throughout the stack keeps
-            NAHPU fast, dependable, and conservative with battery power during
-            extended fieldwork.
-          </p>
-        </article>
-
-        <article class={cardClasses} style="transition-delay: 60ms">
-          <h3 class={cardTitleClasses}>
-            Interdisciplinary training and experimentation
-          </h3>
-          <p class={cardBodyClasses}>
-            Clear boundaries between layers allow biologists, museum curators,
-            designers, and computer science students to collaborate and train on
-            real scientific software. Students also use a dedicated scratch
-            repository to practice workflows, experiment with new ideas, and
-            prototype features without affecting the stability of the main
-            application.
-          </p>
-          <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            <a class={linkClasses} href="/en/contributing/"
-              >Become a contributor</a
-            >
-            <a class={linkClasses} href="/en/contributing/code/architecture/"
-              >Technical architecture</a
-            >
-          </p>
-        </article>
-      </div>
+      </p>
     </div>
   </section>
 
