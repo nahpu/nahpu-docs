@@ -1,0 +1,72 @@
+---
+/// Pauses or plays the site's decorative animations. The choice is stored in
+/// `localStorage` under `motion` and applied as `data-motion` on `<html>`; a
+/// global rule in `Layout.astro` stops animations and transitions when it is
+/// `reduce`. With no stored choice it follows `prefers-reduced-motion`.
+import cntl from "cntl";
+import ThemeIcon from "./ThemeIcon.astro";
+
+const buttonClasses = cntl`
+  inline-flex h-8 w-8 shrink-0
+  items-center justify-center
+  rounded-full
+  bg-silver-tree-800 dark:bg-silver-tree-200
+  border border-silver-tree-700
+  text-silver-tree-100 dark:text-silver-tree-900 hover:text-silver-tree-50
+  hover:bg-silver-tree-800 focus:outline-none focus:ring-2 focus:ring-silver-tree-400 focus:ring-offset-2
+  transition-all duration-200 shadow-md hover:shadow-lg
+`;
+---
+
+<button
+  id="motion-toggle"
+  type="button"
+  class={buttonClasses}
+  aria-pressed="false"
+  aria-label="Pause animations"
+  title="Pause animations"
+>
+  <ThemeIcon name="pause" class="h-4 w-4" data-motion-icon="pause" />
+  <ThemeIcon name="play" class="hidden h-4 w-4" data-motion-icon="play" />
+</button>
+
+<script>
+  const button = document.getElementById("motion-toggle")!;
+  const icons = button.querySelectorAll<SVGElement>("[data-motion-icon]");
+
+  function isReduced() {
+    return document.documentElement.dataset.motion === "reduce";
+  }
+
+  function render() {
+    const reduced = isReduced();
+    const label = reduced ? "Play animations" : "Pause animations";
+    button.setAttribute("aria-pressed", String(reduced));
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    icons.forEach((icon) =>
+      icon.classList.toggle(
+        "hidden",
+        icon.dataset.motionIcon !== (reduced ? "play" : "pause"),
+      ),
+    );
+  }
+
+  button.addEventListener("click", () => {
+    const next = isReduced() ? "full" : "reduce";
+    document.documentElement.dataset.motion = next;
+    try {
+      localStorage.setItem("motion", next);
+    } catch {
+      // Storage can be unavailable (private mode); the choice lasts this page.
+    }
+    if (next === "reduce") {
+      document
+        .querySelectorAll(".nh-reveal")
+        .forEach((el) => el.classList.add("nh-in"));
+    }
+    render();
+  });
+
+  render();
+</script>

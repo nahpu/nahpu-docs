@@ -43,6 +43,22 @@ const footerClasses = cntl`
     <link rel="icon" href="/nahpu.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
+    <script is:inline>
+      // Apply the stored motion choice before first paint so nothing animates
+      // in and then stops. Without a choice, follow the system setting.
+      (function () {
+        var motion = null;
+        try {
+          motion = localStorage.getItem("motion");
+        } catch (e) {}
+        if (!motion) {
+          motion = matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "reduce"
+            : "full";
+        }
+        document.documentElement.dataset.motion = motion;
+      })();
+    </script>
   </head>
   <body class={bodyClasses}>
     <Navbar overlay={overlayNav} />
@@ -62,5 +78,15 @@ const footerClasses = cntl`
     padding: 0;
     width: 100%;
     box-sizing: border-box;
+  }
+
+  /* Motion toggle: settle every remaining animation and transition at once. */
+  html[data-motion="reduce"] *,
+  html[data-motion="reduce"] *::before,
+  html[data-motion="reduce"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 </style>

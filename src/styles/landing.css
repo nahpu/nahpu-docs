@@ -1092,3 +1092,38 @@
     transition: none;
   }
 }
+
+/* The navigation bar's motion toggle sets data-motion="reduce" on <html>.
+   Mirror the reduced-motion rules above so the choice works on any device. */
+html[data-motion="reduce"] .nh-blob,
+html[data-motion="reduce"] .nh-hero-photo,
+html[data-motion="reduce"] .nh-mote,
+html[data-motion="reduce"] .nh-letter,
+html[data-motion="reduce"] .nh-scan,
+html[data-motion="reduce"] .nh-flag,
+html[data-motion="reduce"] .nh-draw,
+html[data-motion="reduce"] .nh-packet,
+html[data-motion="reduce"] .nh-stack-bar,
+html[data-motion="reduce"] .nh-orbit,
+html[data-motion="reduce"] .nh-panel-in {
+  animation: none !important;
+}
+
+html[data-motion="reduce"] .nh-letter {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-motion="reduce"] .nh-draw {
+  stroke-dashoffset: 0;
+}
+
+html[data-motion="reduce"] .nh-packet {
+  opacity: 0;
+}
+
+html[data-motion="reduce"] .nh-reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}

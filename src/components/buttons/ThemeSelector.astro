@@ -1,5 +1,6 @@
 ---
 import cntl from "cntl";
+import ThemeIcon from "./ThemeIcon.astro";
 
 interface Props {
   class?: string;
@@ -57,10 +58,10 @@ const optionClasses = cntl`
 `;
 
 const themes = [
-  { value: "light", icon: "☀️", label: "Light", title: "Light mode" },
-  { value: "dark", icon: "🌙", label: "Dark", title: "Dark mode" },
-  { value: "auto", icon: "💻", label: "Auto", title: "System preference" },
-];
+  { value: "light", label: "Light", title: "Light mode" },
+  { value: "dark", label: "Dark", title: "Dark mode" },
+  { value: "auto", label: "Auto", title: "System preference" },
+] as const;
 ---
 
 <div class={wrapperClasses}>
@@ -73,7 +74,17 @@ const themes = [
     aria-label="Select theme"
   >
     <span class={triggerLabelClasses}>
-      <span id="theme-current-icon">💻</span>
+      <span id="theme-current-icon" class="inline-flex">
+        {
+          themes.map(({ value }) => (
+            <ThemeIcon
+              name={value}
+              class={`h-4 w-4 ${value === "auto" ? "" : "hidden"}`}
+              data-icon={value}
+            />
+          ))
+        }
+      </span>
       <span id="theme-current-label">Auto</span>
     </span>
     <svg
@@ -93,17 +104,18 @@ const themes = [
   <!-- Dropdown -->
   <div id="theme-dropdown" class={dropdownClasses} role="listbox">
     {
-      themes.map(({ value, icon, label, title }) => (
+      themes.map(({ value, label, title }) => (
         <div
           class={optionClasses}
           data-theme-value={value}
-          data-theme-icon={icon}
           data-theme-label={label}
           role="option"
           tabindex="0"
           title={title}
         >
-          <span class="pl-2">{icon}</span>
+          <span class="inline-flex pl-2">
+            <ThemeIcon name={value} class="h-4 w-4" />
+          </span>
           <span>{label}</span>
         </div>
       ))
@@ -117,10 +129,10 @@ const themes = [
   const currentIconEl = document.getElementById("theme-current-icon")!;
   const currentLabelEl = document.getElementById("theme-current-label")!;
 
-  const themes: Record<string, { icon: string; label: string }> = {
-    light: { icon: "☀️", label: "Light" },
-    dark: { icon: "🌙", label: "Dark" },
-    auto: { icon: "💻", label: "Auto" },
+  const themes: Record<string, { label: string }> = {
+    light: { label: "Light" },
+    dark: { label: "Dark" },
+    auto: { label: "Auto" },
   };
 
   function openDropdown() {
@@ -144,9 +156,13 @@ const themes = [
       html.dataset.theme = value;
       localStorage.setItem("theme", value);
     }
-    const { icon, label } = themes[value] ?? themes.auto;
-    currentIconEl.textContent = icon;
-    currentLabelEl.textContent = label;
+    const key = value in themes ? value : "auto";
+    currentIconEl
+      .querySelectorAll<SVGElement>("[data-icon]")
+      .forEach((icon) =>
+        icon.classList.toggle("hidden", icon.dataset.icon !== key),
+      );
+    currentLabelEl.textContent = themes[key].label;
   }
 
   trigger.addEventListener("click", (e) => {
