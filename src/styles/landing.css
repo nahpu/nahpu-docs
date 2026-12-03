@@ -273,41 +273,38 @@
   margin-left: -1.5rem;
 }
 
-/* A phone laid over the lead screenshot, anchored to the part of the screen it
-   belongs with. The lead gives up a little room so the phone can straddle its
-   edge rather than sit entirely on top of it. Percentages are of the panel. */
+/* A phone laid against the right edge of the lead screenshot. Width and
+   overlap are both percentages of the panel, so the phone overlaps the lead
+   by exactly half its own width at every size and never more. */
 .nh-shot.nh-shot-lead-anchor {
-  max-width: 92%;
+  max-width: 89%;
   max-height: 92%;
 }
 
 .nh-shot.nh-shot-overlay {
-  position: absolute;
+  position: relative;
   z-index: 1;
+  flex: none;
+  width: 22%;
+  max-width: none;
+  margin-left: -11%;
 }
 
-.nh-shot.nh-overlay-coordinates {
-  left: -2%;
-  bottom: -2%;
-  max-width: 26%;
+.nh-shot.nh-overlay-coordinates,
+.nh-shot.nh-overlay-stats,
+.nh-shot.nh-overlay-projects {
+  align-self: flex-end;
 }
 
+/* The media phone stays over the left of the gallery, where it covers the
+   snap-trap photograph in the first tile. */
 .nh-shot.nh-overlay-media {
+  position: absolute;
   left: -1%;
   top: 30%;
+  width: auto;
   max-height: 78%;
-}
-
-.nh-shot.nh-overlay-stats {
-  left: 5%;
-  bottom: -2%;
-  max-width: 26%;
-}
-
-.nh-shot.nh-overlay-projects {
-  left: 21%;
-  top: 18%;
-  max-height: 84%;
+  margin-left: 0;
 }
 
 /* A companion screen worth reading gets more room, overlapping the lead
@@ -329,40 +326,24 @@
     margin-left: -0.75rem;
   }
 
-  /* A phone laid over the lead screenshot, anchored to the part of the screen it
-   belongs with. Percentages are of the panel, and each slide is placed by eye. */
-.nh-shot.nh-shot-overlay {
-  position: absolute;
-  z-index: 1;
-}
+  /* Narrow panels give the phone a larger share so it stays legible. */
+  .nh-shot.nh-shot-lead-anchor {
+    max-width: 86%;
+  }
 
-.nh-shot.nh-overlay-coordinates {
-  left: 0;
-  bottom: 2%;
-  max-width: 19%;
-  max-height: 88%;
-}
+  .nh-shot.nh-shot-overlay {
+    width: 28%;
+    margin-left: -14%;
+  }
 
-.nh-shot.nh-overlay-media {
-  left: 1%;
-  top: 28%;
-  max-width: 30%;
-  max-height: 72%;
-}
-
-.nh-shot.nh-overlay-stats {
-  left: 7%;
-  bottom: 2%;
-  max-width: 20%;
-  max-height: 86%;
-}
-
-.nh-shot.nh-overlay-projects {
-  left: 22%;
-  bottom: 2%;
-  max-width: 30%;
-  max-height: 70%;
-}
+  .nh-shot.nh-overlay-media {
+    left: 1%;
+    top: 28%;
+    width: auto;
+    max-width: 30%;
+    max-height: 72%;
+    margin-left: 0;
+  }
 
 /* A companion screen worth reading gets more room, overlapping the lead
    further rather than shrinking it. */

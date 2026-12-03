@@ -8,6 +8,7 @@ import FieldGallery from "../components/landing/FieldGallery.astro";
 import { Image } from "astro:assets";
 import tissueCuration from "../assets/images/app-screenshots/usage/curation-large.webp";
 import labelExport from "../assets/images/app-screenshots/tutorials/voucher-export-large.webp";
+import mediaExport from "../assets/images/app-screenshots/ipad-media-export.webp";
 import cntl from "cntl";
 
 import "../styles/global.css";
@@ -532,6 +533,42 @@ const bibtex = `@misc{Handika_2026,
                         </div>
                     </article>
                 ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Beyond collection ------------------------------------------------->
+    <section
+        id="beyond-collection"
+        class={`${sectionClasses} bg-silver-tree-50 dark:bg-silver-tree-800`}
+    >
+        <div class={sectionInnerClasses}>
+            <header class="nh-reveal max-w-3xl">
+                <p class={kickerClasses}>Beyond collection</p>
+                <h2 class={sectionTitleClasses}>
+                    Media export for slides and manuscripts
+                </h2>
+                <p class={sectionLeadClasses}>
+                    Export a photograph as PNG, JPEG, or WebP, resized for a
+                    presentation, a manuscript, or a lab website.
+                </p>
+                <a
+                    href="/en/usages/export/export-images/"
+                    class="mt-4 inline-block text-sm font-semibold text-silver-tree-700 underline-offset-4 hover:underline dark:text-silver-tree-300"
+                >
+                    Read about exporting images →
+                </a>
+            </header>
+
+            <div class="nh-reveal mt-12 rounded-3xl border border-silver-tree-300/70 bg-silver-tree-100/70 p-3 sm:p-6 dark:border-silver-tree-700/70 dark:bg-silver-tree-950/50">
+                <Image
+                    src={mediaExport}
+                    alt="NAHPU Export media dialog on a tablet, saving a bird photograph as WebP resized to 480 by 720 pixels"
+                    widths={[640, 1200, 1600]}
+                    sizes="(min-width: 1152px) 72rem, 100vw"
+                    class="h-auto w-full rounded-xl shadow-md"
+                    loading="lazy"
+                />
             </div>
         </div>
     </section>
