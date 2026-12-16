@@ -9,6 +9,7 @@ import { Image } from "astro:assets";
 import tissueCuration from "../assets/images/app-screenshots/usage/curation-large.webp";
 import labelExport from "../assets/images/app-screenshots/tutorials/voucher-export-large.webp";
 import mediaExport from "../assets/images/app-screenshots/ipad-media-export.webp";
+import dataTable from "../assets/images/app-screenshots/usage/data-table-large.webp";
 import cntl from "cntl";
 
 import "../styles/global.css";
@@ -206,21 +207,6 @@ const funders: Funder[] = [
         href: "https://sites.gatech.edu/human-augmented-analytics-group/",
       },
     ],
-  },
-];
-
-const spreadsheetSteps = [
-  {
-    title: "Start where the spreadsheet was",
-    desc: "Enter records in NAHPU instead of a spreadsheet and export a tabular file when needed. Workflows that use the exported file do not need to change.",
-  },
-  {
-    title: "Associations come with the record",
-    desc: "Each specimen links to its site, collecting event, personnel, parts, and photographs. Lookup formulas and locality text copied between sheets are not needed.",
-  },
-  {
-    title: "One project instead of many sheets",
-    desc: "Sites, specimens, tissue samples, and digital assets are kept in one catalog rather than in separate files that can diverge between field seasons.",
   },
 ];
 
@@ -422,8 +408,8 @@ const bibtex = `@misc{Handika_2026,
         <p class="mt-4 max-w-xl text-base leading-relaxed text-silver-tree-200">
           We develop NAHPU and its supporting tools from first principles,
           starting with how computers work and the abstraction layers behind
-          them. The goal is specimen digitization methods that are inexpensive to
-          maintain and work for everyone, regardless of funding or technical
+          them. The goal is specimen digitization methods that are inexpensive
+          to maintain and work for everyone, regardless of funding or technical
           knowledge. The NAHPU app is the first milestone.
         </p>
         <p class="mt-5 text-sm text-silver-tree-200">
@@ -552,32 +538,40 @@ const bibtex = `@misc{Handika_2026,
     class={`${sectionClasses} bg-silver-tree-100 dark:bg-silver-tree-950`}
   >
     <div class={sectionInnerClasses}>
-      <header class="nh-reveal max-w-3xl">
-        <p class={kickerClasses}>Not all at once</p>
-        <h2 class={sectionTitleClasses}>
-          Or start as a spreadsheet replacement
-        </h2>
-        <p class={sectionLeadClasses}>
-          Moving collection workflows to a digital catalog can happen in stages.
-          NAHPU can replace the spreadsheet alone while still keeping the
-          associations between records.
-        </p>
-      </header>
-
-      <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-        {spreadsheetSteps.map((item, index) => (
-          <article
-            class="nh-reveal rounded-2xl border border-silver-tree-300/70 bg-silver-tree-50/70 p-6 dark:border-silver-tree-700/70 dark:bg-silver-tree-900/50"
-            style={`transition-delay: ${index * 60}ms`}
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[2fr_3fr]">
+        <header class="nh-reveal">
+          <p class={kickerClasses}>Not all at once</p>
+          <h2 class={sectionTitleClasses}>
+            Or start as a spreadsheet replacement
+          </h2>
+          <p class={sectionLeadClasses}>
+            Moving collection workflows to a digital catalog can happen in
+            stages. NAHPU can replace the spreadsheet alone while still keeping
+            the associations between records.
+          </p>
+          <p class="mt-4 border-l-2 border-silver-tree-400/60 pl-4 text-sm leading-relaxed text-silver-tree-700 dark:border-silver-tree-600/60 dark:text-silver-tree-300">
+            We continue to improve the NAHPU data table so it behaves like a
+            typical spreadsheet workflow while keeping the benefits of NAHPU's
+            integrated data.
+          </p>
+          <a
+            href="/en/usages/curation/data-table/"
+            class="mt-4 inline-block text-sm font-semibold text-silver-tree-700 underline-offset-4 hover:underline dark:text-silver-tree-300"
           >
-            <h3 class="text-lg font-semibold text-silver-tree-900 dark:text-silver-tree-50">
-              {item.title}
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-silver-tree-700 dark:text-silver-tree-300">
-              {item.desc}
-            </p>
-          </article>
-        ))}
+            Learn about the data table →
+          </a>
+        </header>
+
+        <div class="nh-reveal rounded-2xl border border-silver-tree-300/70 bg-silver-tree-50/70 p-3 sm:p-4 dark:border-silver-tree-700/70 dark:bg-silver-tree-900/50">
+          <Image
+            src={dataTable}
+            alt="The NAHPU data table showing specimen records in rows and columns, with search, filters, and column controls."
+            widths={[800, 1600]}
+            sizes="(min-width: 1024px) 42rem, 100vw"
+            class="h-auto w-full rounded-lg shadow-md"
+            loading="lazy"
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -717,12 +711,12 @@ const bibtex = `@misc{Handika_2026,
         <p class={kickerClasses}>Collaboration</p>
         <h2 class={sectionTitleClasses}>Developed by field researchers</h2>
         <p class={sectionLeadClasses}>
-          NAHPU is developed by university researchers and natural history museum
-          curators and staff who use it in their own fieldwork,
-          including montane forests in Southeast Asia, the Andes, the Amazon
-          basin, and deserts in North America. It is designed for a range of
-          field conditions, from humid and cold to hot and dry, with
-          unpredictable weather and limited access to electricity.
+          NAHPU is developed by university researchers and natural history
+          museum curators and staff who use it in their own fieldwork, including
+          montane forests in Southeast Asia, the Andes, the Amazon basin, and
+          deserts in North America. It is designed for a range of field
+          conditions, from humid and cold to hot and dry, with unpredictable
+          weather and limited access to electricity.
         </p>
       </header>
 
@@ -743,8 +737,8 @@ const bibtex = `@misc{Handika_2026,
               >
                 Human-Augmented Analytics Group
               </a>{" "}
-              at Georgia Tech, we have expanded NAHPU into an interdisciplinary research and
-              training project.
+              at Georgia Tech, we have expanded NAHPU into an interdisciplinary
+              research and training project.
             </p>
           </div>
 

@@ -1,0 +1,97 @@
+---
+title: Data Table
+sidebar:
+  order: 2
+---
+
+The `Data table` shows a project's records in rows and columns, like a
+spreadsheet. Use it to scan many records at once, find gaps, and correct values
+in bulk. Because the table reads from the NAHPU database, each row stays linked
+to its site, event, personnel, and taxon, and every change appears on the
+record form and in exports.
+
+We continue to improve the data table so it behaves like a typical spreadsheet
+workflow while keeping the benefits of NAHPU's integrated data.
+
+{% screenshots
+   large="app-screenshots/usage/data-table-large.webp"
+   largeAlt="NAHPU Data table on a tablet listing mammal and bird specimen records with cataloger, field number, family, genus, specific epithet, condition, and sex"
+   small="app-screenshots/usage/data-table-small.webp"
+   smallAlt="NAHPU Data table on a phone with the toolbar, row open buttons, and cataloger and field number columns"
+   small2="app-screenshots/usage/data-table-small-2.webp"
+   small2Alt="NAHPU Data table on a phone scrolled sideways to the family and genus columns" %}
+{% pin id="A" label="Record type" large=[8.6, 14.4] small=[8.8, 17.2] /%}
+{% pin id="B" label="Search" large=[45, 14.4] small=[35, 17.2] /%}
+{% pin id="C" label="Filters" large=[93.4, 14.4] small=[81, 17] /%}
+{% pin id="D" label="Columns" large=[97.3, 14.4] small=[92.4, 17] /%}
+{% pin id="E" label="Edit" large=[4.0, 21.0] small=[11.4, 23.2] /%}
+{% pin id="F" label="Open form" large=[6.6, 32.4] small=[19, 33.7] /%}
+{% pin id="G" label="More actions" large=[98, 7.1] small=[94, 10.5] /%}
+{% pin id="H" label="Rows per page" large=[68.5, 94.7] small=[59.5, 88.4] /%}
+{% /screenshots %}
+
+## Open the table
+
+Open a project and select `Data table` under `Tools` at the bottom of the
+project dashboard. If you removed it from the dock, select `Edit list` in the
+dock, or open `Settings` > `Applications` > `Tools`, and turn `Data table` back
+on.
+
+## Choose what to show
+
+The toolbar at the top of the table controls which records and fields appear:
+
+- **Record type** {% ref id="A" /%}: the first menu switches between `Specimen records`,
+  `Specimen parts`, `Symbionts`, `Sites`, `Events`, and `Narrative`.
+- **Taxa**: for specimen-based records, the second menu limits rows to one
+  catalog format, such as mammals or birds, or shows `All taxa`. On phones, `Taxa` is in `Filters`.
+- **Search** {% ref id="B" /%}: the search field matches text in all visible fields. To search one
+  field only, select it under `Search in` in `Filters`.
+- **Filters** {% ref id="C" /%}: `Quick filters` find common gaps, such as `Missing taxon`,
+  `No field number`, `No event`, `No tissue ID`, or `No coordinates`. Select
+  `Add field rules` to filter by any field with rules such as `is`, `contains`,
+  `between`, or `is empty`. Rows must match every rule.
+- **Columns** {% ref id="D" /%}: pick the fields to show. Use `Find a field` to locate one quickly,
+  or `Show all` to display every field.
+
+Select a column header to sort by that column. Fields that NAHPU calculates
+during export are marked and cannot be searched, sorted, or filtered.
+
+Use `Rows per page` {% ref id="H" /%} at the bottom of the table to show 25, 50, or 100 rows, and
+the arrows beside it to move between pages. The open button {% ref id="F" /%} at the start of a
+row opens that record's form.
+
+## Edit records
+
+Select `Edit` {% ref id="E" /%} (Ctrl+E or ⌘E) to turn on edit mode. In edit mode:
+
+- Select a cell and type to change its value. Dropdown fields offer their listed
+  values, and date and time fields open a picker.
+- Copy cells with Ctrl+C or ⌘C, and paste values copied from the table or from a
+  spreadsheet with Ctrl+V or ⌘V. Read-only and linked cells are skipped.
+- Linked cells, such as cataloger, preparator, taxon, site, and event, open a
+  dialog (double-click or press F2) to choose another record. A note in the
+  dialog explains which related values change with it, e.g. the field number
+  follows a new cataloger.
+- Changes wait until you select `Save`. Turn on `Auto-save` to save each change
+  as soon as you commit it; undo with Ctrl+Z or ⌘Z while the table is open.
+  `Discard changes` reverts unsaved edits.
+
+Cells that cannot be saved are marked in the table so you can correct them.
+
+## Find and replace
+
+Open the menu at the top right {% ref id="G" /%} and select `Find and replace` to search the
+visible columns or one column, with `Match case` and `Whole cell` options.
+Replacing values requires edit mode. `Replace all` asks for confirmation and
+shows how many values and records will change.
+
+## Export the table
+
+Select `Export table` in the same menu to save the rows as CSV, TSV, or Excel.
+The export uses the current search, filters, sort, and visible columns. Under
+`Column headers`, choose `NAHPU keys`, `Field names`, or `Darwin Core`. With
+`Darwin Core`, turn on `Darwin Core-mapped columns only` to leave out columns
+without a Darwin Core term.
+
+For full exports with all fields, use [Export records](/en/usages/export/export-records/).
