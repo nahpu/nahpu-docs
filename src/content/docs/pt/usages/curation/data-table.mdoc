@@ -1,0 +1,106 @@
+---
+title: Tabela de Dados
+sidebar:
+  order: 2
+---
+
+A `Tabela de dados` mostra os registros de um projeto em linhas e colunas, como
+uma planilha. Use-a para conferir muitos registros de uma vez, encontrar
+lacunas e corrigir valores em lote. Como a tabela lê o banco de dados do NAHPU,
+cada linha continua ligada ao seu local, evento, pessoal e táxon, e toda
+alteração aparece no formulário do registro e nas exportações.
+
+Continuamos aprimorando a tabela de dados para que ela funcione como uma
+planilha comum, mantendo os benefícios dos dados integrados do NAHPU.
+
+{% screenshots
+   large="app-screenshots/usage/data-table-large.webp"
+   largeAlt="Tabela de dados do NAHPU em um tablet com registros de espécimes de mamíferos e aves, mostrando catalogador, número de campo, família, gênero, epíteto específico, condição e sexo"
+   small="app-screenshots/usage/data-table-small.webp"
+   smallAlt="Tabela de dados do NAHPU em um celular com a barra de ferramentas, os botões de abrir das linhas e as colunas de catalogador e número de campo"
+   small2="app-screenshots/usage/data-table-small-2.webp"
+   small2Alt="Tabela de dados do NAHPU em um celular rolada para o lado até as colunas de família e gênero" %}
+{% pin id="A" label="Tipo de registro" large=[8.6, 14.4] small=[8.8, 17.2] /%}
+{% pin id="B" label="Pesquisa" large=[45, 14.4] small=[35, 17.2] /%}
+{% pin id="C" label="Filtros" large=[93.4, 14.4] small=[81, 17] /%}
+{% pin id="D" label="Colunas" large=[97.3, 14.4] small=[92.4, 17] /%}
+{% pin id="E" label="Editar" large=[4.0, 21.0] small=[11.4, 23.2] /%}
+{% pin id="F" label="Abrir formulário" large=[6.6, 32.4] small=[19, 33.7] /%}
+{% pin id="G" label="Mais ações" large=[98, 7.1] small=[94, 10.5] /%}
+{% pin id="H" label="Linhas por página" large=[68.5, 94.7] small=[59.5, 88.4] /%}
+{% /screenshots %}
+
+## Abrir a tabela
+
+Abra um projeto e selecione `Tabela de dados` na barra de ferramentas do painel
+do projeto. Se você a removeu, selecione `Editar lista` na barra — ou abra
+`Configurações` > `Aplicativo` > `Ferramentas` — e ative `Tabela de dados`
+novamente.
+
+## Escolher o que mostrar
+
+A barra no topo da tabela controla quais registros e campos aparecem:
+
+- **Tipo de registro** {% ref id="A" /%}: o primeiro menu alterna entre `Registros de espécimes`, `Partes de espécimes`, `Simbiontes`, `Locais`, `Eventos` e `Narrativa`.
+- **Táxons**: para registros baseados em espécimes, o segundo menu limita as
+  linhas a um formato de catálogo, como mamíferos ou aves, ou mostra
+  `Todos os táxons`. No celular, `Táxons` fica em `Filtros`.
+- **Pesquisa** {% ref id="B" /%}: o campo de pesquisa busca texto em todos os campos visíveis.
+  Para pesquisar um único campo, selecione-o em `Pesquisar em` dentro de
+  `Filtros`.
+- **Filtros** {% ref id="C" /%}: os `Filtros rápidos` encontram lacunas comuns, como `Sem táxon`,
+  `Sem número de campo`, `Sem evento`, `Sem ID de tecido` ou `Sem coordenadas`.
+  Selecione `Adicionar regras de campo` para filtrar por qualquer campo com
+  regras como `é`, `contém`, `entre` ou `está vazio`. As linhas precisam
+  atender a todas as regras.
+- **Colunas** {% ref id="D" /%}: escolha os campos exibidos. Use `Buscar um campo` para
+  encontrar um campo rapidamente ou `Mostrar tudo` para exibir todos.
+
+Selecione o cabeçalho de uma coluna para ordenar por ela. Campos que o NAHPU
+calcula durante a exportação são marcados e não podem ser pesquisados,
+ordenados ou filtrados.
+
+Use `Linhas por página` {% ref id="H" /%} na parte inferior da tabela para mostrar 25, 50 ou 100
+linhas, e as setas ao lado para mudar de página. O botão de abrir {% ref id="F" /%} no início de
+cada linha abre o formulário daquele registro.
+
+## Editar registros
+
+Selecione `Editar` {% ref id="E" /%} (Ctrl+E ou ⌘E) para ativar o modo de edição. No modo de
+edição:
+
+- Selecione uma célula e digite para alterar o valor. Campos de lista oferecem
+  os valores disponíveis, e campos de data e hora abrem um seletor.
+- Copie células com Ctrl+C ou ⌘C e cole valores copiados da tabela ou de uma
+  planilha com Ctrl+V ou ⌘V. Células somente leitura e vinculadas são puladas.
+- Células vinculadas, como catalogador, preparador, táxon, local e evento,
+  abrem uma caixa de diálogo (clique duas vezes ou pressione F2) para escolher
+  outro registro. Uma nota na caixa explica quais valores relacionados mudam
+  junto, por exemplo, o número de campo acompanha o novo catalogador.
+- As alterações aguardam até você selecionar `Salvar`. Ative
+  `Salvamento automático` para salvar cada alteração assim que ela é
+  confirmada; desfaça com Ctrl+Z ou ⌘Z enquanto a tabela estiver aberta.
+  `Descartar alterações` reverte as edições não salvas.
+
+Células que não puderam ser salvas ficam marcadas na tabela para que você as
+corrija.
+
+## Localizar e substituir
+
+Abra o menu no canto superior direito {% ref id="G" /%} e selecione `Localizar e substituir` para
+pesquisar nas colunas visíveis ou em uma coluna, com as opções
+`Diferenciar maiúsculas` e `Célula inteira`. Substituir valores exige o modo de
+edição. `Substituir tudo` pede confirmação e mostra quantos valores e
+registros serão alterados.
+
+## Exportar a tabela
+
+Selecione `Exportar tabela` no mesmo menu para salvar as linhas como CSV, TSV ou
+Excel. A exportação usa a pesquisa, os filtros, a ordenação e as colunas
+visíveis atuais. Em `Cabeçalhos de coluna`, escolha `Chaves NAHPU`,
+`Nomes dos campos` ou `Darwin Core`. Com `Darwin Core`, ative
+`Apenas colunas mapeadas para Darwin Core` para deixar de fora as colunas sem
+termo Darwin Core.
+
+Para exportações completas com todos os campos, use
+[Exportar registros](/pt/usages/export/export-records/).

@@ -1,0 +1,107 @@
+---
+title: Tabel Data
+sidebar:
+  order: 2
+---
+
+`Tabel data` menampilkan catatan proyek dalam baris dan kolom, seperti
+spreadsheet. Gunakan tabel ini untuk memeriksa banyak catatan sekaligus,
+menemukan data yang kosong, dan memperbaiki nilai secara massal. Karena tabel
+membaca langsung dari basis data NAHPU, setiap baris tetap terhubung ke lokasi,
+kegiatan, personel, dan taksonnya, dan setiap perubahan tampil di formulir
+catatan dan di ekspor.
+
+Kami terus menyempurnakan tabel data agar dapat digunakan seperti alur kerja
+spreadsheet pada umumnya, sambil tetap mempertahankan manfaat data NAHPU yang
+terintegrasi.
+
+{% screenshots
+   large="app-screenshots/usage/data-table-large.webp"
+   largeAlt="Tabel data NAHPU di tablet berisi catatan spesimen mamalia dan burung dengan kolom katalogis, nomor lapangan, famili, genus, epitet spesifik, kondisi, dan jenis kelamin"
+   small="app-screenshots/usage/data-table-small.webp"
+   smallAlt="Tabel data NAHPU di ponsel dengan bilah alat, tombol buka di setiap baris, serta kolom katalogis dan nomor lapangan"
+   small2="app-screenshots/usage/data-table-small-2.webp"
+   small2Alt="Tabel data NAHPU di ponsel yang digeser ke samping hingga kolom famili dan genus" %}
+{% pin id="A" label="Jenis catatan" large=[8.6, 14.4] small=[8.8, 17.2] /%}
+{% pin id="B" label="Pencarian" large=[45, 14.4] small=[35, 17.2] /%}
+{% pin id="C" label="Filter" large=[93.4, 14.4] small=[81, 17] /%}
+{% pin id="D" label="Kolom" large=[97.3, 14.4] small=[92.4, 17] /%}
+{% pin id="E" label="Sunting" large=[4.0, 21.0] small=[11.4, 23.2] /%}
+{% pin id="F" label="Buka formulir" large=[6.6, 32.4] small=[19, 33.7] /%}
+{% pin id="G" label="Tindakan lainnya" large=[98, 7.1] small=[94, 10.5] /%}
+{% pin id="H" label="Baris per halaman" large=[68.5, 94.7] small=[59.5, 88.4] /%}
+{% /screenshots %}
+
+## Membuka tabel
+
+Buka proyek dan pilih `Tabel data` di dok alat pada dasbor proyek. Jika Anda
+menghapusnya, pilih `Sunting daftar` di dok —atau buka `Pengaturan` >
+`Aplikasi` > `Alat`— lalu aktifkan kembali `Tabel data`.
+
+## Memilih yang ditampilkan
+
+Bilah di bagian atas tabel mengatur catatan dan bidang yang tampil:
+
+- **Jenis catatan** {% ref id="A" /%}: menu pertama beralih antara `Catatan spesimen`, `Bagian spesimen`, `Simbion`, `Lokasi`, `Kegiatan`, dan `Narasi`.
+- **Takson**: untuk catatan berbasis spesimen, menu kedua membatasi baris ke
+  satu format katalog (misal, mamalia atau burung), atau menampilkan
+  `Semua takson`. Di ponsel, `Takson` ada di `Filter`.
+- **Pencarian** {% ref id="B" /%}: kolom pencarian mencocokkan teks di semua bidang yang tampil.
+  Untuk mencari di satu bidang saja, pilih bidang itu di `Cari di` pada
+  `Filter`.
+- **Filter** {% ref id="C" /%}: `Filter cepat` menemukan data kosong yang umum, seperti
+  `Tanpa takson`, `Tanpa nomor lapangan`, `Tanpa kegiatan`,
+  `Tanpa ID jaringan`, atau `Tanpa koordinat`. Pilih `Tambah aturan bidang`
+  untuk memfilter bidang apa pun dengan aturan seperti `adalah`, `berisi`,
+  `antara`, atau `kosong`. Baris harus memenuhi semua aturan.
+- **Kolom** {% ref id="D" /%}: pilih bidang yang ditampilkan. Gunakan `Cari bidang` untuk
+  menemukan bidang dengan cepat, atau `Tampilkan semua` untuk menampilkan semua
+  bidang.
+
+Pilih judul kolom untuk mengurutkan berdasarkan kolom itu. Bidang yang dihitung
+NAHPU saat ekspor diberi tanda dan tidak dapat dicari, diurutkan, atau
+difilter.
+
+Gunakan `Baris per halaman` {% ref id="H" /%} di bagian bawah tabel untuk menampilkan 25, 50,
+atau 100 baris, dan tanda panah di sampingnya untuk berpindah halaman. Tombol
+buka {% ref id="F" /%} di awal setiap baris membuka formulir catatan tersebut.
+
+## Menyunting catatan
+
+Pilih `Sunting` {% ref id="E" /%} (Ctrl+E atau ⌘E) untuk menyalakan mode sunting. Dalam mode
+sunting:
+
+- Pilih sel lalu ketik untuk mengubah nilainya. Bidang pilihan menampilkan
+  daftar nilainya, dan bidang tanggal serta waktu membuka pemilih.
+- Salin sel dengan Ctrl+C atau ⌘C, lalu tempel nilai yang disalin dari tabel
+  atau dari spreadsheet dengan Ctrl+V atau ⌘V. Sel hanya-baca dan sel tertaut
+  dilewati.
+- Sel tertaut, seperti katalogis, preparator, takson, lokasi, dan kegiatan,
+  membuka dialog (klik dua kali atau tekan F2) untuk memilih catatan lain.
+  Catatan di dialog menjelaskan nilai terkait yang ikut berubah (misal, nomor
+  lapangan mengikuti katalogis yang baru).
+- Perubahan menunggu sampai Anda memilih `Simpan`. Nyalakan `Simpan otomatis`
+  untuk menyimpan setiap perubahan begitu dikonfirmasi; batalkan dengan Ctrl+Z
+  atau ⌘Z selama tabel terbuka. `Buang perubahan` membatalkan suntingan yang
+  belum disimpan.
+
+Sel yang gagal disimpan diberi tanda di tabel agar dapat Anda perbaiki.
+
+## Cari dan ganti
+
+Buka menu di kanan atas {% ref id="G" /%} lalu pilih `Cari dan ganti` untuk mencari di kolom yang
+tampil atau di satu kolom, dengan opsi `Cocokkan huruf besar/kecil` dan
+`Seluruh sel`. Mengganti nilai memerlukan mode sunting. `Ganti semua` meminta
+konfirmasi dan menampilkan jumlah nilai dan catatan yang akan berubah.
+
+## Mengekspor tabel
+
+Pilih `Ekspor tabel` di menu yang sama untuk menyimpan baris sebagai CSV, TSV,
+atau Excel. Ekspor mengikuti pencarian, filter, urutan, dan kolom yang sedang
+tampil. Di `Header kolom`, pilih `Kunci NAHPU`, `Nama bidang`, atau
+`Darwin Core`. Dengan `Darwin Core`, nyalakan
+`Hanya kolom yang dipetakan ke Darwin Core` untuk mengecualikan kolom yang
+tidak memiliki istilah Darwin Core.
+
+Untuk ekspor lengkap dengan semua bidang, gunakan
+[Ekspor catatan](/id/usages/export/export-records/).
