@@ -6,8 +6,8 @@ import AboutEcosystem from "../components/AboutEcosystem.astro";
 import cntl from "cntl";
 import bawakaraeng from "../assets/images/landscapes/handika-bawakaraeng.webp";
 import napu from "../assets/images/animals/inaturalist_615649674-napu.jpg";
-import peromyscus from "../assets/images/animals/handika-peromyscus_sp.webp";
-import flyingFrog from "../assets/images/animals/handika-malayan-flying-frog.webp";
+import puffbird from "../assets/images/animals/moncrieff-bucco-noanamae.webp";
+import philautus from "../assets/images/animals/handika-philautus-sp.webp";
 
 import "../styles/global.css";
 import "../styles/landing.css";
@@ -155,6 +155,36 @@ const roadmap: Highlight[] = [
       href: "https://github.com/nahpu/kanchil",
       label: "Follow Kanchil’s progress on GitHub",
     },
+  },
+];
+
+// Field photographs at the end of the page. Captions match the landing page
+// gallery: discipline, common name, scientific name, and credit.
+const fieldPhotos = [
+  {
+    image: puffbird,
+    tag: "Ornithology",
+    caption: "Sooty-capped puffbird",
+    scientificName: "Bucco noanamae",
+    scientificSuffix: "",
+    photographer: "A. E. Moncrieff",
+    alt: "A sooty-capped puffbird with a white collar and spotted breast perched on a branch",
+    sizes: "(min-width: 640px) 60vw, 92vw",
+    imageClass: "block aspect-3/2 h-auto w-full object-cover",
+    wide: true,
+  },
+  {
+    image: philautus,
+    tag: "Herpetology",
+    caption: "Bush frog",
+    scientificName: "Philautus",
+    scientificSuffix: " sp.",
+    photographer: "H. Handika",
+    alt: "A pale bush frog with large eyes resting on a leaf at night",
+    sizes: "(min-width: 640px) 30vw, 92vw",
+    imageClass:
+      "block aspect-3/2 h-auto w-full object-cover object-[30%_50%] sm:absolute sm:inset-0 sm:aspect-auto sm:h-full",
+    wide: false,
   },
 ];
 
@@ -663,30 +693,41 @@ const plannedMilestones = timeline.filter((item) => !item.released);
       </p>
 
       <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <figure class="nh-reveal nh-tile overflow-hidden rounded-2xl border border-silver-tree-300/60 shadow-lg sm:col-span-2 dark:border-silver-tree-700/60">
-          <Image
-            src={peromyscus}
-            alt="A deer mouse on a branch, whiskers lit by the sun"
-            widths={[400, 800]}
-            sizes="(min-width: 640px) 60vw, 92vw"
-            class="aspect-3/2 w-full object-cover"
-            loading="lazy"
-          />
-        </figure>
-        <figure class="nh-reveal nh-tile overflow-hidden rounded-2xl border border-silver-tree-300/60 shadow-lg dark:border-silver-tree-700/60">
-          <Image
-            src={flyingFrog}
-            alt="A green flying frog gripping a thin branch at night"
-            widths={[400, 800]}
-            sizes="(min-width: 640px) 30vw, 92vw"
-            class="aspect-3/2 w-full object-cover sm:aspect-auto sm:h-full"
-            loading="lazy"
-          />
-        </figure>
+        {fieldPhotos.map((photo) => (
+          <figure
+            class:list={[
+              "nh-reveal nh-tile relative m-0 overflow-hidden rounded-2xl border border-silver-tree-300/60 shadow-lg dark:border-silver-tree-700/60",
+              photo.wide && "sm:col-span-2",
+            ]}
+          >
+            <Image
+              src={photo.image}
+              alt={photo.alt}
+              widths={[400, 800]}
+              sizes={photo.sizes}
+              class={photo.imageClass}
+              loading="lazy"
+            />
+            <figcaption class="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-3 bg-linear-to-t from-silver-tree-950/85 to-transparent px-3.5 pt-10 pb-3">
+              <span class="min-w-0">
+                <span class="block text-[10px] font-medium tracking-widest text-silver-tree-200 uppercase">
+                  {photo.tag}
+                </span>
+                <span class="mt-0.5 block text-sm leading-tight font-semibold text-white">
+                  {photo.caption}
+                </span>
+                <span class="block text-xs text-silver-tree-100">
+                  <em>{photo.scientificName}</em>
+                  {photo.scientificSuffix}
+                </span>
+              </span>
+              <span class="ml-auto text-[10px] leading-4 text-silver-tree-200">
+                © {photo.photographer}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-      <p class="mt-4 text-xs text-silver-tree-600 dark:text-silver-tree-400">
-        Photographs by Heru Handika.
-      </p>
     </div>
   </section>
 </Layout>
