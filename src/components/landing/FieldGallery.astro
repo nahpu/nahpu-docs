@@ -22,7 +22,6 @@ interface Photo {
     caption: string;
     scientificName?: string;
     photographer: string;
-    tag: string;
     alt: string;
 }
 
@@ -32,7 +31,6 @@ const photos: Photo[] = [
         photographer: "H. Handika",
         caption: "Malayan flying frog",
         scientificName: "Zhangixalus prominanus",
-        tag: "Herpetology",
         alt: "A green flying frog gripping a thin branch at night",
     },
     {
@@ -40,7 +38,6 @@ const photos: Photo[] = [
         photographer: "A. E. Moncrieff",
         caption: "Yellow-bellied chat-tyrant",
         scientificName: "Silvicultrix diadema",
-        tag: "Ornithology",
         alt: "A yellow-bellied chat-tyrant with a bright yellow brow perched on a lichen-covered branch",
     },
     {
@@ -48,7 +45,6 @@ const photos: Photo[] = [
         photographer: "H. Handika",
         caption: "Deer mouse",
         scientificName: "Peromyscus sp.",
-        tag: "Mammalogy",
         alt: "A deer mouse on a branch, whiskers lit by the sun",
     },
     {
@@ -56,7 +52,6 @@ const photos: Photo[] = [
         photographer: "H. Handika",
         caption: "Sabah pit viper",
         scientificName: "Trimeresurus sabahi",
-        tag: "Herpetology",
         alt: "A green pit viper coiled on mossy branches",
     },
     {
@@ -64,7 +59,6 @@ const photos: Photo[] = [
         photographer: "A. E. Moncrieff",
         caption: "Purple-backed thornbill",
         scientificName: "Ramphomicron microrhynchum",
-        tag: "Ornithology",
         alt: "A purple-backed thornbill with an iridescent purple crown perched on a flowering shrub",
     },
     {
@@ -72,7 +66,6 @@ const photos: Photo[] = [
         photographer: "H. Handika",
         caption: "Texas brown tarantula",
         scientificName: "Aphonopelma hentzi",
-        tag: "Invertebrate zoology",
         alt: "A tarantula among dry leaf litter",
     },
     {
@@ -80,7 +73,6 @@ const photos: Photo[] = [
         photographer: "H. Handika",
         caption: "Moss shrew",
         scientificName: "Palawanosorex muscorum",
-        tag: "Mammalogy",
         alt: "A dark moss shrew with a long pink snout and pale whiskers on green moss at night",
     },
     {
@@ -88,7 +80,6 @@ const photos: Photo[] = [
         photographer: "A. E. Moncrieff",
         caption: "Toucan barbet",
         scientificName: "Semnornis ramphastinus",
-        tag: "Ornithology",
         alt: "A toucan barbet with a grey face and red breast perched on a bare branch",
     },
     {
@@ -96,21 +87,18 @@ const photos: Photo[] = [
         photographer: "H. Handika",
         caption: "Asian barbet",
         scientificName: "Psilopogon sp.",
-        tag: "Ornithology",
         alt: "An Asian barbet perched on a branch in dappled forest light",
     },
     {
         image: mtTalamau,
         photographer: "H. Handika",
         caption: "Mt. Talamau, summit",
-        tag: "Locality",
         alt: "Sunrise breaking over forested ridges and a sea of cloud on the summit of Mt. Talamau",
     },
     {
         image: mtPatah,
         photographer: "H. Handika",
         caption: "Mt. Patah, field camp",
-        tag: "Campsite",
         alt: "Tarpaulin shelters and tents pitched in mossy montane forest",
     },
 ];
@@ -204,10 +192,7 @@ const captionClasses = cntl`
                                     />
                                     <figcaption class={captionClasses}>
                                         <span class="min-w-0">
-                                            <span class="block text-[10px] font-medium tracking-widest text-silver-tree-200 uppercase">
-                                                {photo.tag}
-                                            </span>
-                                            <span class="mt-0.5 block text-sm leading-tight font-semibold text-white">
+                                            <span class="block text-sm leading-tight font-semibold text-white">
                                                 {photo.caption}
                                             </span>
                                             {photo.scientificName && (
