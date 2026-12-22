@@ -109,7 +109,7 @@ export default function AppShowcase({ shots }: Props) {
   const currentVariant = current.variants?.[variant];
 
   return (
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[19rem_1fr] lg:gap-10">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-10">
       <div
         role="tablist"
         aria-label="NAHPU screens"
@@ -177,7 +177,7 @@ export default function AppShowcase({ shots }: Props) {
       </div>
 
       <div class="flex flex-col gap-4">
-        <div class="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-silver-tree-300/70 bg-gradient-to-br from-silver-tree-200/80 via-silver-tree-100/60 to-golden-grass-100/40 p-3 sm:p-6 dark:border-silver-tree-700/70 dark:from-silver-tree-900 dark:via-silver-tree-950 dark:to-silver-tree-900">
+        <div class="relative box-border aspect-[16/10] w-full overflow-hidden rounded-3xl border border-silver-tree-300/70 bg-gradient-to-br from-silver-tree-200/80 via-silver-tree-100/60 to-golden-grass-100/40 p-3 sm:p-6 dark:border-silver-tree-700/70 dark:from-silver-tree-900 dark:via-silver-tree-950 dark:to-silver-tree-900">
           {shots.map((shot, index) => (
             <div
               key={shot.id}
