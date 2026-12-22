@@ -6,8 +6,6 @@ import AboutEcosystem from "../components/AboutEcosystem.astro";
 import cntl from "cntl";
 import bawakaraeng from "../assets/images/landscapes/handika-bawakaraeng.webp";
 import napu from "../assets/images/animals/inaturalist_615649674-napu.jpg";
-import puffbird from "../assets/images/animals/moncrieff-bucco-noanamae.webp";
-import philautus from "../assets/images/animals/handika-philautus-sp.webp";
 
 import "../styles/global.css";
 import "../styles/landing.css";
@@ -155,34 +153,6 @@ const roadmap: Highlight[] = [
       href: "https://github.com/nahpu/kanchil",
       label: "Follow Kanchil’s progress on GitHub",
     },
-  },
-];
-
-// Field photographs at the end of the page. Captions follow the landing page
-// gallery (common name, scientific name, and credit) without the discipline.
-const fieldPhotos = [
-  {
-    image: puffbird,
-    caption: "Sooty-capped puffbird",
-    scientificName: "Bucco noanamae",
-    scientificSuffix: "",
-    photographer: "A. E. Moncrieff",
-    alt: "A sooty-capped puffbird with a white collar and spotted breast perched on a branch",
-    sizes: "(min-width: 640px) 60vw, 92vw",
-    imageClass: "block aspect-3/2 h-auto w-full object-cover",
-    wide: true,
-  },
-  {
-    image: philautus,
-    caption: "Bush frog",
-    scientificName: "Philautus",
-    scientificSuffix: " sp.",
-    photographer: "H. Handika",
-    alt: "A pale bush frog with large eyes resting on a leaf at night",
-    sizes: "(min-width: 640px) 30vw, 92vw",
-    imageClass:
-      "block aspect-3/2 h-auto w-full object-cover object-[30%_50%] sm:absolute sm:inset-0 sm:aspect-auto sm:h-full",
-    wide: false,
   },
 ];
 
@@ -520,35 +490,6 @@ const plannedMilestones = timeline.filter((item) => !item.released);
         ))}
       </div>
 
-      <!-- AI disclosure -->
-      <section class="nh-reveal mt-16 max-w-3xl" aria-labelledby="ai-disclosure">
-        <p class={kickerClasses}>Transparency</p>
-        <h2 id="ai-disclosure" class={titleClasses}>AI disclosure</h2>
-        <p class={leadClasses}>
-          For just over three years, from the first commit in July 2022 to
-          September 2025, NAHPU was coded mainly by hand, apart from code
-          generators for the Rust–Dart bridge and Dart data structures
-          for SQLite. Recent advances in agentic coding with large language
-          models (LLMs) have changed how we work. For us, writing every line by
-          hand is no longer the default, and we have adopted AI agents as part
-          of our development practice.
-        </p>
-        <p class={leadClasses}>
-          We keep humans in the loop, with people making decisions about libraries,
-          software architecture, features, how components connect, interface
-          design, and testing. LLMs also help generate graphics and draft
-          documentation. Humans review and iteratively improve all AI-generated
-          code, graphics, and text.
-        </p>
-        <p class={leadClasses}>
-          We follow programming language conventions and Material Design for
-          the interface. These practices help us develop features faster and
-          produce useful, beautiful documentation. The project lead remains
-          responsible for the quality of the app and supporting tools, as well
-          as documentation content and graphics, and welcomes feedback.
-        </p>
-      </section>
-
       <!-- Ecosystem -->
       <header class="nh-reveal mt-16 max-w-3xl">
         <p class={kickerClasses}>Ecosystem</p>
@@ -723,39 +664,41 @@ const plannedMilestones = timeline.filter((item) => !item.released);
           only features already in development.
         </span>
       </p>
+    </div>
+  </section>
 
-      <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {fieldPhotos.map((photo) => (
-          <figure
-            class:list={[
-              "nh-reveal nh-tile relative m-0 overflow-hidden rounded-2xl border border-silver-tree-300/60 shadow-lg dark:border-silver-tree-700/60",
-              photo.wide && "sm:col-span-2",
-            ]}
-          >
-            <Image
-              src={photo.image}
-              alt={photo.alt}
-              widths={[400, 800]}
-              sizes={photo.sizes}
-              class={photo.imageClass}
-              loading="lazy"
-            />
-            <figcaption class="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-3 bg-linear-to-t from-silver-tree-950/85 to-transparent px-3.5 pt-10 pb-3">
-              <span class="min-w-0">
-                <span class="block text-sm leading-tight font-semibold text-white">
-                  {photo.caption}
-                </span>
-                <span class="block text-xs text-silver-tree-100">
-                  <em>{photo.scientificName}</em>
-                  {photo.scientificSuffix}
-                </span>
-              </span>
-              <span class="ml-auto text-[10px] leading-4 text-silver-tree-200">
-                © {photo.photographer}
-              </span>
-            </figcaption>
-          </figure>
-        ))}
+  <!-- AI disclosure -------------------------------------------------------->
+  <section
+    class={`${sectionClasses} bg-silver-tree-200/60 dark:bg-silver-tree-900`}
+    aria-labelledby="ai-disclosure"
+  >
+    <div class={innerClasses}>
+      <div class="nh-reveal max-w-3xl">
+        <p class={kickerClasses}>Transparency</p>
+        <h2 id="ai-disclosure" class={titleClasses}>AI disclosure</h2>
+        <p class={leadClasses}>
+          For just over three years, from the first commit in July 2022 to
+          September 2025, NAHPU was coded mainly by hand, apart from code
+          generators for the Rust–Dart bridge and Dart data structures
+          for SQLite. Recent advances in agentic coding with large language
+          models (LLMs) have changed how we work. For us, writing every line by
+          hand is no longer the default, and we have adopted AI agents as part
+          of our development practice.
+        </p>
+        <p class={leadClasses}>
+          We keep humans in the loop, with people making decisions about libraries,
+          software architecture, features, how components connect, interface
+          design, and testing. LLMs also help generate graphics and draft
+          documentation. Humans review and iteratively improve all AI-generated
+          code, graphics, and text.
+        </p>
+        <p class={leadClasses}>
+          We follow programming language conventions and Material Design for
+          the interface. These practices help us develop features faster and
+          produce useful, beautiful documentation. The project lead remains
+          responsible for the quality of the app and supporting tools, as well
+          as documentation content and graphics, and welcomes feedback.
+        </p>
       </div>
     </div>
   </section>
