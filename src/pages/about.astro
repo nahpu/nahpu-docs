@@ -90,22 +90,22 @@ const mission: Highlight[] = [
   {
     glyph: "fieldwork",
     title: "Simplify complex fieldwork",
-    body: "NAHPU is designed with genomic studies, parasite surveillance of non-model organisms, and remote fieldwork in mind. It simplifies associating digital assets, such as photographs or audio recordings and features fields to keep track tissue quality and symbiont information. Built with high-performance programming languages and frameworks, NAHPU runs smoothly across a wide range of devices while minimizing battery usage.",
+    body: "Keep specimen records, photographs, audio, tissue quality, and symbiont information connected in the field. Workflows support genomic studies and parasite surveillance, including research on non-model organisms in remote locations.",
   },
   {
     glyph: "responsible",
     title: "Support responsible and reproducible research",
-    body: "NAHPU records detailed information about collected specimens, including sites, collection dates, measurements, associated specimen parts and preservation, field personnel, and collection methods. Real-time statistics help you monitor collecting activities and make informed decisions to prevent over-collection and collector bias. Shareable controlled vocabularies and app configurations keep every device, collaborator, and data user on the same standards. Together, these features support responsible and reproducible research.",
+    body: "Document collection methods and specimen context consistently with shared vocabularies and app configurations. Real-time statistics help teams monitor collecting effort and make informed decisions to reduce over-collection and collector bias.",
   },
   {
     glyph: "sharing",
     title: "Promote data sharing and protect privacy",
-    body: "By adhering to open standards, NAHPU enables data sharing and supports pipelines you can run to transfer records from the field to museum databases, and data analytics using standard formats. NAHPU works fully offline and keeps your data on your device. Nothing is shared or merged unless you choose to export, share, or merge it.",
+    body: "Use open formats to transfer records from the field to museum databases and analysis workflows. NAHPU works fully offline. Data stays on your device and is shared or merged only when you choose.",
   },
   {
     glyph: "accessible",
     title: "Accessible for everyone",
-    body: "NAHPU is free and open source on all major desktop and mobile platforms, and prioritizes usability for collectors and researchers. We are actively working on internationalization, including multi-language and locale support, and welcome contributors of all backgrounds.",
+    body: "Designed for everyone, regardless of technical knowledge or collection expertise. We are expanding language and locale support and welcome contributors of all backgrounds.",
   },
 ];
 
@@ -308,13 +308,19 @@ const plannedMilestones = timeline.filter((item) => !item.released);
     <div class={`${innerClasses} w-full`}>
       <p class={kickerClasses}>About the project</p>
       <h1 class="mt-3 text-4xl font-bold text-silver-tree-950 sm:text-5xl dark:text-silver-tree-50">
-        Rethinking biodiversity inventories in the digital age
+        Developing specimen digitization tools that work for everyone,
+        everywhere.
       </h1>
       <p class="mt-5 max-w-2xl text-lg text-silver-tree-800 dark:text-silver-tree-200">
         NAHPU — <strong>NA</strong>tural <strong>H</strong>istory{" "}
-        <strong>P</strong>roject <strong>U</strong>tility — is a free,
-        open-source digital field catalog for natural history collections,
-        supporting major desktop and mobile operating systems.
+        <strong>P</strong>roject <strong>U</strong>tility — is a collaborative
+        initiative developing a free, open-source, cross-platform digital
+        catalog app and supporting software to digitize natural history
+        collections and deliver data insights at the point of collection. Our
+        long-term goal is to develop tools that support biodiversity research
+        and strengthen the role of natural history collections as essential
+        resources for evolutionary studies, conservation management, and disease
+        surveillance.
       </p>
       <p class="mt-6 text-[11px] tracking-wide text-silver-tree-700 dark:text-silver-tree-400">
         Taken on Mt. Bawakaraeng, Indonesia, by Heru Handika.
@@ -332,12 +338,11 @@ const plannedMilestones = timeline.filter((item) => !item.released);
           <p class={kickerClasses}>What NAHPU catalogs</p>
           <h2 class={titleClasses}>Supported catalog formats</h2>
           <p class={leadClasses}>
-            Specimen fields follow the conventions of each discipline, and a
-            single project can hold more than one format. Two stable format are
-            field tested, three are in beta, and one more is in active
-            development. Invertebrate zoology currently focuses on terrestrial
-            and freshwater taxa, and we are expanding it to marine
-            invertebrates.
+            NAHPU catalogs natural history specimens using fields tailored to
+            each discipline. A single project can combine multiple catalog
+            formats, so teams can document different groups of organisms
+            together. Invertebrate coverage currently focuses on terrestrial and
+            freshwater taxa and is expanding to include marine invertebrates.
           </p>
 
           <ul class="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -474,12 +479,12 @@ const plannedMilestones = timeline.filter((item) => !item.released);
           <a class={linkClasses} href="https://frictionlessdata.io/">
             Frictionless Data
           </a>
-          . The app uses the{" "}
+          . Its interface uses{" "}
           <a class={linkClasses} href="https://m3.material.io/">
             Material Design
           </a>{" "}
-          system for a consistent interface across platforms and accommodates
-          users visual impairments and color blindness.
+          for consistency across platforms, with support for users with visual
+          impairments and color blindness.
         </p>
       </header>
 
@@ -514,6 +519,35 @@ const plannedMilestones = timeline.filter((item) => !item.released);
           </article>
         ))}
       </div>
+
+      <!-- AI disclosure -->
+      <section class="nh-reveal mt-16 max-w-3xl" aria-labelledby="ai-disclosure">
+        <p class={kickerClasses}>Transparency</p>
+        <h2 id="ai-disclosure" class={titleClasses}>AI disclosure</h2>
+        <p class={leadClasses}>
+          For just over three years, from the first commit in July 2022 to
+          September 2025, NAHPU was coded mainly by hand, apart from code
+          generators for the Rust–Dart bridge and Dart data structures
+          for SQLite. Recent advances in agentic coding with large language
+          models (LLMs) have changed how we work. For us, writing every line by
+          hand is no longer the default, and we have adopted AI agents as part
+          of our development practice.
+        </p>
+        <p class={leadClasses}>
+          We keep humans in the loop. People make the decisions about libraries,
+          software architecture, features, how components connect, interface
+          design, and testing. We also use LLMs to help generate graphics and
+          often to draft documentation, which a human reviews and revises
+          iteratively.
+        </p>
+        <p class={leadClasses}>
+          We follow programming language conventions and Material Design for
+          the interface. These practices help us develop features faster and
+          produce useful, beautiful documentation. The project lead remains
+          responsible for app quality and documentation content, and welcomes
+          feedback.
+        </p>
+      </section>
 
       <!-- Ecosystem -->
       <header class="nh-reveal mt-16 max-w-3xl">
