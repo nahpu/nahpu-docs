@@ -19,7 +19,7 @@ const heroClasses = cntl`
   nh-hero
   flex flex-col items-center justify-center
   min-h-svh
-  px-6 pt-16 pb-12
+  px-6 pt-24 pb-12 sm:pt-16
   text-center
 `;
 
@@ -35,7 +35,7 @@ const eyebrowClasses = cntl`
 `;
 
 const wordmarkClasses = cntl`
-  mt-8
+  mt-8 mb-0 pl-[0.14em]
   text-6xl sm:text-7xl lg:text-8xl
   font-bold tracking-[0.14em]
   text-silver-tree-950 dark:text-silver-tree-50
@@ -78,12 +78,38 @@ const secondaryBtnClasses = cntl`
   dark:hover:bg-silver-tree-400 dark:hover:text-silver-tree-950
 `;
 
+// Buttons for the deep bands, which stay dark in both themes.
+const deepMainBtnClasses = cntl`
+  rounded-xl
+  px-6 py-4
+  bg-silver-tree-300
+  text-silver-tree-950
+  font-semibold no-underline
+  transition-colors duration-300
+  hover:bg-silver-tree-200
+`;
+
+const deepSecondaryBtnClasses = cntl`
+  rounded-xl
+  px-6 py-4
+  border border-silver-tree-400/70
+  text-silver-tree-100
+  font-semibold no-underline
+  transition-colors duration-300
+  hover:bg-silver-tree-700 hover:text-silver-tree-50
+`;
+
 const sectionClasses = cntl`
   px-6 py-20 sm:py-24
 `;
 
 const sectionInnerClasses = cntl`
   mx-auto max-w-6xl
+`;
+
+/// Two equal columns, for text beside a graphic or a card.
+const pairClasses = cntl`
+  grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-12
 `;
 
 const kickerClasses = cntl`
@@ -295,24 +321,23 @@ const bibtex = `@misc{Handika_2026,
   <section class={heroClasses}>
     <HeroBackdrop />
 
-    <span class={eyebrowClasses}>Free · Open source · Field-ready</span>
+    <span class={`${eyebrowClasses} nh-enter nh-enter-after`} style="--nh-step: 0">
+      Free &amp; open source
+    </span>
 
-    <h1 class={wordmarkClasses}>
-      {"NAHPU".split("").map((letter, index) => (
-        <span class="nh-letter" style={`animation-delay: ${index * 0.09}s`}>
-          {letter}
-        </span>
-      ))}
-    </h1>
-    <p class="mt-3 text-sm tracking-[0.3em] uppercase text-silver-tree-700 dark:text-silver-tree-400">
+    <h1 class={`${wordmarkClasses} nh-enter`}>NAHPU</h1>
+    <p
+      class="nh-enter nh-enter-after mt-3 mb-0 text-sm tracking-[0.3em] uppercase text-silver-tree-700 dark:text-silver-tree-400"
+      style="--nh-step: 1"
+    >
       Natural History Project Utility
     </p>
 
-    <p class={taglineClasses}>
+    <p class={`${taglineClasses} nh-enter nh-enter-after`} style="--nh-step: 2">
       A digital catalog for the extended specimen era
     </p>
 
-    <p class={heroBodyClasses}>
+    <p class={`${heroBodyClasses} nh-enter nh-enter-after`} style="--nh-step: 3">
       NAHPU is a cross-platform field digital catalog for natural history
       collections. It simplifies recording detailed information in the field
       while preserving the integrity of the data and its associations. The
@@ -323,7 +348,10 @@ const bibtex = `@misc{Handika_2026,
       discusses how we keep costs low).
     </p>
 
-    <div class="mt-10 flex flex-wrap justify-center gap-4">
+    <div
+      class="nh-enter nh-enter-after mt-10 flex flex-wrap justify-center gap-4"
+      style="--nh-step: 4"
+    >
       <a href="/get-started" class={mainBtnClasses}>
         Install NAHPU
       </a>
@@ -332,7 +360,10 @@ const bibtex = `@misc{Handika_2026,
       </a>
     </div>
 
-    <dl class="mt-16 grid w-full max-w-3xl grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4">
+    <dl
+      class="nh-enter nh-enter-after mt-16 grid w-full max-w-3xl grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4"
+      style="--nh-step: 5"
+    >
       {heroFacts.map((fact) => (
         <div class="flex flex-col gap-1">
           <dt class="text-sm font-semibold text-silver-tree-900 dark:text-silver-tree-100">
@@ -352,7 +383,8 @@ const bibtex = `@misc{Handika_2026,
     <a
       href="#field-work"
       aria-label="Skip to the overview"
-      class="mt-12 text-silver-tree-700 no-underline dark:text-silver-tree-400"
+      class="nh-enter nh-enter-after mt-12 text-silver-tree-700 no-underline dark:text-silver-tree-400"
+      style="--nh-step: 6"
     >
       <svg
         class="h-6 w-6 animate-bounce"
@@ -371,31 +403,38 @@ const bibtex = `@misc{Handika_2026,
   <!-- What NAHPU is for --------------------------------------------------->
   <section
     id="field-work"
-    class={`${sectionClasses} bg-silver-tree-100 dark:bg-silver-tree-950`}
+    class={`${sectionClasses} nh-band`}
   >
-    <div class={sectionInnerClasses}>
-      <header class="nh-reveal max-w-3xl">
+    <div
+      class={`${sectionInnerClasses} grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center`}
+    >
+      <header class="nh-reveal">
         <p class={kickerClasses}>Why it exists</p>
         <h2 class={sectionTitleClasses}>
-          Modern field expeditions need a modern catalog
+          Complex fieldwork needs connected records
         </h2>
         <p class={sectionLeadClasses}>
-          Field notebooks, camera cards, and spreadsheets are often difficult to
-          reconcile after an expedition. NAHPU keeps records complete and
-          consistent from the time the specimen is collected.
+          Modern field expeditions are complex. Extended specimen practices can
+          require linking dozens of specimen parts to a single voucher record,
+          while field notebooks, camera cards, and spreadsheets are difficult to
+          reconcile after the expedition. NAHPU keeps these relationships and
+          records connected and consistent from the moment of collection.
+        </p>
+        <p class="mt-4 max-w-2xl border-l-2 border-silver-tree-400/60 pl-4 text-sm leading-relaxed text-silver-tree-700 dark:border-silver-tree-600/60 dark:text-silver-tree-300">
+          With its comprehensive collection management features and simple
+          installation and updates, NAHPU is also suited for post-fieldwork
+          collection maintenance, for both personal and institutional use.
         </p>
       </header>
 
-      <div class="mt-12">
-        <Pillars />
-      </div>
+      <Pillars />
     </div>
   </section>
 
   <!-- Long-term goals ----------------------------------------------------->
   <section
     id="long-term-goals"
-    class={`${sectionClasses} bg-silver-tree-950 dark:bg-silver-tree-800`}
+    class={`${sectionClasses} nh-band-deep`}
   >
     <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
       <header class="nh-reveal">
@@ -461,7 +500,7 @@ const bibtex = `@misc{Handika_2026,
   <!-- Screens ------------------------------------------------------------->
   <section
     id="screens"
-    class={`${sectionClasses} bg-silver-tree-200/60 dark:bg-silver-tree-900`}
+    class={`${sectionClasses} nh-band-alt`}
   >
     <div class={sectionInnerClasses}>
       <header class="nh-reveal max-w-3xl">
@@ -491,7 +530,7 @@ const bibtex = `@misc{Handika_2026,
   <!-- Catalog formats ----------------------------------------------------->
   <section
     id="catalog-formats"
-    class={`${sectionClasses} bg-silver-tree-100 dark:bg-silver-tree-950`}
+    class={`${sectionClasses} nh-band`}
   >
     <div class={sectionInnerClasses}>
       <header class="nh-reveal max-w-3xl">
@@ -515,7 +554,7 @@ const bibtex = `@misc{Handika_2026,
   <!-- Media --------------------------------------------------------------->
   <section
     id="media"
-    class={`${sectionClasses} bg-silver-tree-200/60 dark:bg-silver-tree-900`}
+    class={`${sectionClasses} nh-band-alt`}
   >
     <div class={sectionInnerClasses}>
       <header class="nh-reveal max-w-3xl">
@@ -537,7 +576,7 @@ const bibtex = `@misc{Handika_2026,
   <!-- Spreadsheet replacement --------------------------------------------->
   <section
     id="spreadsheet"
-    class={`${sectionClasses} bg-silver-tree-100 dark:bg-silver-tree-950`}
+    class={`${sectionClasses} nh-band`}
   >
     <div class={sectionInnerClasses}>
       <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[2fr_3fr]">
@@ -564,7 +603,7 @@ const bibtex = `@misc{Handika_2026,
           </a>
         </header>
 
-        <div class="nh-reveal rounded-2xl border border-silver-tree-300/70 bg-silver-tree-50/70 p-3 sm:p-4 dark:border-silver-tree-700/70 dark:bg-silver-tree-900/50">
+        <div class="nh-reveal rounded-2xl nh-card p-3 sm:p-4">
           <Image
             src={dataTable}
             alt="The NAHPU data table showing specimen records in rows and columns, with search, filters, and column controls."
@@ -581,7 +620,7 @@ const bibtex = `@misc{Handika_2026,
   <!-- Post-fieldwork ---------------------------------------------------->
   <section
     id="post-fieldwork"
-    class={`${sectionClasses} bg-silver-tree-200/60 dark:bg-silver-tree-900`}
+    class={`${sectionClasses} nh-band-alt`}
   >
     <div class={sectionInnerClasses}>
       <header class="nh-reveal max-w-3xl">
@@ -598,7 +637,7 @@ const bibtex = `@misc{Handika_2026,
       <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
         {postFieldwork.map((item, index) => (
           <article
-            class="nh-reveal flex flex-col overflow-hidden rounded-2xl border border-silver-tree-300/70 bg-silver-tree-50/70 dark:border-silver-tree-700/70 dark:bg-silver-tree-900/50"
+            class="nh-reveal flex flex-col overflow-hidden rounded-2xl nh-card"
             style={`transition-delay: ${index * 60}ms`}
           >
             <div class="border-b border-silver-tree-300/70 bg-silver-tree-100/70 p-4 dark:border-silver-tree-700/70 dark:bg-silver-tree-950/50">
@@ -635,10 +674,12 @@ const bibtex = `@misc{Handika_2026,
   <!-- Beyond collection ------------------------------------------------->
   <section
     id="beyond-collection"
-    class={`${sectionClasses} bg-silver-tree-50 dark:bg-silver-tree-800`}
+    class={`${sectionClasses} nh-band`}
   >
-    <div class={sectionInnerClasses}>
-      <header class="nh-reveal max-w-3xl">
+    <div
+      class={`${sectionInnerClasses} grid grid-cols-1 items-center gap-10 lg:grid-cols-[3fr_2fr]`}
+    >
+      <header class="nh-reveal lg:order-last">
         <p class={kickerClasses}>Beyond collection</p>
         <h2 class={sectionTitleClasses}>
           Media export for slides and manuscripts
@@ -655,13 +696,13 @@ const bibtex = `@misc{Handika_2026,
         </a>
       </header>
 
-      <div class="nh-reveal mt-12 rounded-3xl border border-silver-tree-300/70 bg-silver-tree-100/70 p-3 sm:p-6 dark:border-silver-tree-700/70 dark:bg-silver-tree-950/50">
+      <div class="nh-reveal rounded-2xl nh-card p-3 sm:p-4">
         <Image
           src={mediaExport}
           alt="NAHPU Export media dialog on a tablet, saving a bird photograph as WebP resized to 480 by 720 pixels"
           widths={[640, 1200, 1600]}
-          sizes="(min-width: 1152px) 72rem, 100vw"
-          class="h-auto w-full rounded-xl shadow-md"
+          sizes="(min-width: 1024px) 42rem, 100vw"
+          class="h-auto w-full rounded-lg shadow-md"
           loading="lazy"
         />
       </div>
@@ -671,7 +712,7 @@ const bibtex = `@misc{Handika_2026,
   <!-- Capabilities -------------------------------------------------------->
   <section
     id="capabilities"
-    class={`${sectionClasses} bg-silver-tree-100 dark:bg-silver-tree-950`}
+    class={`${sectionClasses} nh-band-alt`}
   >
     <div class={sectionInnerClasses}>
       <header class="nh-reveal max-w-3xl">
@@ -690,7 +731,7 @@ const bibtex = `@misc{Handika_2026,
               style={`background:${item.color}`}
             />
             <div>
-              <h3 class="text-base font-semibold text-silver-tree-900 dark:text-silver-tree-50">
+              <h3 class="m-0 text-base font-semibold text-silver-tree-900 dark:text-silver-tree-50">
                 {item.title}
               </h3>
               <p class="mt-1 text-sm leading-relaxed text-silver-tree-700 dark:text-silver-tree-300">
@@ -706,10 +747,10 @@ const bibtex = `@misc{Handika_2026,
   <!-- Collaboration -------------------------------------------------------->
   <section
     id="collaboration"
-    class={`${sectionClasses} bg-silver-tree-50 dark:bg-silver-tree-800`}
+    class={`${sectionClasses} nh-band`}
   >
-    <div class={sectionInnerClasses}>
-      <header class="nh-reveal max-w-3xl">
+    <div class={`${sectionInnerClasses} ${pairClasses}`}>
+      <header class="nh-reveal">
         <p class={kickerClasses}>Collaboration</p>
         <h2 class={sectionTitleClasses}>Developed by field researchers</h2>
         <p class={sectionLeadClasses}>
@@ -722,8 +763,8 @@ const bibtex = `@misc{Handika_2026,
         </p>
       </header>
 
-      <div class="nh-reveal mt-6 rounded-2xl border border-silver-tree-300/70 bg-silver-tree-100/70 p-6 sm:p-8 dark:border-silver-tree-700/70 dark:bg-silver-tree-950/50">
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+      <div class="nh-reveal rounded-2xl nh-card p-6 sm:p-8">
+        <div class="grid grid-cols-1 gap-6">
           <div>
             <p class={kickerClasses}>Interdisciplinary by design</p>
             <h3 class="mt-3 text-xl font-semibold text-silver-tree-900 sm:text-2xl dark:text-silver-tree-50">
@@ -757,13 +798,43 @@ const bibtex = `@misc{Handika_2026,
     </div>
   </section>
 
+  <!-- Call to action ------------------------------------------------------>
+  <section id="get-started" class={`${sectionClasses} nh-band-deep`}>
+    <div class="nh-reveal mx-auto max-w-3xl text-center">
+      <h2 class="m-0 text-3xl font-semibold text-silver-tree-50 sm:text-4xl">
+        Get started
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-silver-tree-200">
+        NAHPU is free to install and use. See the Get Started page, or follow
+        the walkthrough that builds a project from the first site to the first
+        exported record set.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <a href="/get-started" class={deepMainBtnClasses}>
+          Install NAHPU
+        </a>
+        <a href="/en/installation" class={deepSecondaryBtnClasses}>
+          Installation guide
+        </a>
+        <a
+          href="https://github.com/nahpu"
+          target="_blank"
+          rel="noopener noreferrer"
+          class={deepSecondaryBtnClasses}
+        >
+          Source on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Preprint ------------------------------------------------------------>
   <section
     id="cite"
-    class={`${sectionClasses} bg-silver-tree-200/60 dark:bg-silver-tree-900`}
+    class={`${sectionClasses} nh-band-alt`}
   >
-    <div class={sectionInnerClasses}>
-      <header class="nh-reveal max-w-3xl">
+    <div class={`${sectionInnerClasses} ${pairClasses}`}>
+      <header class="nh-reveal">
         <p class={kickerClasses}>Publication</p>
         <h2 class={sectionTitleClasses}>Read and cite the preprint</h2>
         <p class={sectionLeadClasses}>
@@ -775,7 +846,7 @@ const bibtex = `@misc{Handika_2026,
         </p>
       </header>
 
-      <figure class="nh-reveal mt-10 m-0 rounded-2xl border border-silver-tree-300/70 bg-silver-tree-50/70 p-6 sm:p-8 dark:border-silver-tree-700/70 dark:bg-silver-tree-950/50">
+      <figure class="nh-reveal m-0 rounded-2xl nh-card p-6 sm:p-8">
         <blockquote class="m-0 text-sm leading-relaxed text-silver-tree-800 dark:text-silver-tree-200">
           {preprint.authors} ({preprint.year}).{" "}
           <span class="font-semibold text-silver-tree-900 dark:text-silver-tree-50">
@@ -814,45 +885,13 @@ const bibtex = `@misc{Handika_2026,
     </div>
   </section>
 
-  <!-- Call to action ------------------------------------------------------>
-  <section class="relative overflow-hidden px-6 py-24 bg-silver-tree-100 dark:bg-silver-tree-950">
-    <div
-      class="nh-blob nh-blob-teal pointer-events-none opacity-30"
-      aria-hidden="true"
-    ></div>
-    <div class="relative mx-auto max-w-3xl text-center">
-      <h2 class={sectionTitleClasses}>Get started</h2>
-      <p class={`${sectionLeadClasses} mx-auto`}>
-        NAHPU is free to install and use. See the Get Started page, or follow
-        the walkthrough that builds a project from the first site to the first
-        exported record set.
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="/get-started" class={mainBtnClasses}>
-          Install NAHPU
-        </a>
-        <a href="/en/installation" class={secondaryBtnClasses}>
-          Installation guide
-        </a>
-        <a
-          href="https://github.com/nahpu"
-          target="_blank"
-          rel="noopener noreferrer"
-          class={secondaryBtnClasses}
-        >
-          Source on GitHub
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- Feedback ------------------------------------------------------------>
   <section
     id="feedback"
-    class={`${sectionClasses} bg-silver-tree-100 dark:bg-silver-tree-950`}
+    class={`${sectionClasses} nh-band`}
   >
-    <div class={sectionInnerClasses}>
-      <header class="nh-reveal max-w-3xl">
+    <div class={`${sectionInnerClasses} ${pairClasses}`}>
+      <header class="nh-reveal">
         <p class={kickerClasses}>Feedback</p>
         <h2 class={sectionTitleClasses}>We want to hear from you</h2>
         <p class={sectionLeadClasses}>
@@ -865,7 +904,7 @@ const bibtex = `@misc{Handika_2026,
         </p>
       </header>
 
-      <div class="nh-reveal mt-8 flex flex-wrap gap-4">
+      <div class="nh-reveal flex flex-col gap-4 text-center sm:flex-row lg:max-w-sm lg:flex-col">
         {contactLinks.map((item, index) => (
           <a
             href={item.href}
@@ -881,7 +920,7 @@ const bibtex = `@misc{Handika_2026,
   <!-- Funding ------------------------------------------------------------->
   <section
     id="funding"
-    class={`${sectionClasses} bg-silver-tree-200/60 dark:bg-silver-tree-900`}
+    class={`${sectionClasses} nh-band-alt`}
   >
     <div class={sectionInnerClasses}>
       <header class="nh-reveal max-w-3xl">
@@ -897,7 +936,7 @@ const bibtex = `@misc{Handika_2026,
       <ul class="mt-12 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
         {funders.map((funder, index) => (
           <li
-            class="nh-reveal rounded-2xl border border-silver-tree-300/70 bg-silver-tree-100/70 p-6 dark:border-silver-tree-700/70 dark:bg-silver-tree-950/50"
+            class="nh-reveal rounded-2xl nh-card p-6"
             style={`transition-delay: ${index * 60}ms`}
           >
             <p class="text-[11px] font-semibold tracking-widest text-silver-tree-600 uppercase dark:text-silver-tree-400">

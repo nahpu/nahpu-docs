@@ -1,548 +1,96 @@
 ---
-import cntl from "cntl";
-
-/// The four reasons NAHPU exists, from field accuracy to what the data makes
-/// possible afterwards. Every glyph shares the same 92x84 frame at x=14 y=18,
-/// and that frame is the only stroked box in a glyph; everything inside it is
-/// drawn with fills and lines.
-const cardClasses = cntl`
-  nh-reveal
-  group
-  relative
-  flex flex-col gap-4
-  rounded-2xl
-  border border-silver-tree-300/70 dark:border-silver-tree-700/70
-  bg-silver-tree-50/80 dark:bg-silver-tree-900/60
-  backdrop-blur-sm
-  p-6
-  transition-colors
-  hover:border-silver-tree-500 dark:hover:border-silver-tree-500
-`;
-
-const glyphClasses = cntl`
-  w-24 h-24 shrink-0
-`;
-
-/// Two lines of `text-lg` so every card body starts at the same height.
-const headingClasses = cntl`
-  min-h-14
-  text-lg font-semibold
-  text-silver-tree-900 dark:text-silver-tree-50
-`;
-
-const bodyClasses = cntl`
-  text-sm leading-relaxed
-  text-silver-tree-700 dark:text-silver-tree-200
-`;
-
-const tagClasses = cntl`
-  self-start rounded-full
-  px-3 py-1
-  text-[11px] font-semibold uppercase tracking-widest
-`;
-
-const frameFill = "var(--color-silver-tree-400)";
-const frameStroke = "var(--color-silver-tree-500)";
+// Five kinds of record branching from one voucher.
+const records = [
+  { name: "Parts & samples", d: "m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" },
+  { name: "Preservation", d: "M7 3h10v4H7ZM7 7v3l-2 3v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6l-2-3V7M5 15h14" },
+  { name: "Photos, videos, and audio", d: "M6 6h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM7 6l2-3h6l2 3M8 13a4 4 0 1 0 8 0 4 4 0 0 0-8 0" },
+  { name: "Sites & events", d: "M18 9c0 5-6 10-6 10S6 14 6 9a6 6 0 0 1 12 0ZM10 9a2 2 0 1 0 4 0 2 2 0 0 0-4 0M4 21h16" },
+  { name: "Field notes", d: "M14 4H6a2 2 0 0 0-2 2v14h14v-8M8 10h3M8 15h5M14 9l6-6 2 2-6 6-3 1 1-3Z" },
+];
 ---
 
-<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-    <article class={cardClasses}>
-        <svg
-            class={glyphClasses}
-            viewBox="0 0 120 120"
-            fill="none"
-            aria-hidden="true"
-        >
-            <defs>
-                <linearGradient id="nh-scanline" x1="0" y1="0" x2="1" y2="0">
-                    <stop
-                        offset="0%"
-                        stop-color="var(--color-golden-grass-400)"
-                        stop-opacity="0"></stop>
-                    <stop
-                        offset="50%"
-                        stop-color="var(--color-golden-grass-400)"></stop>
-                    <stop
-                        offset="100%"
-                        stop-color="var(--color-golden-grass-400)"
-                        stop-opacity="0"></stop>
-                </linearGradient>
-            </defs>
+<figure class="why-voucher nh-reveal">
+  <h3>Voucher record</h3>
+  <ul>
+    {records.map((record) => (
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={record.d} /></svg>
+        <span>{record.name}</span>
+      </li>
+    ))}
+  </ul>
+</figure>
 
-            <rect
-                x="14"
-                y="18"
-                width="92"
-                height="84"
-                rx="14"
-                fill={frameFill}
-                fill-opacity="0.18"
-                stroke={frameStroke}
-                stroke-width="2"
-                stroke-opacity="0.7"></rect>
+<style>
+  .why-voucher {
+    --ink: var(--color-silver-tree-950);
+    --icon: var(--color-silver-tree-600);
+    --wire: var(--color-silver-tree-500);
+    container-type: inline-size;
+    margin: 0;
+    color: var(--ink);
+    text-align: center;
+  }
+  :global([data-theme="dark"]) .why-voucher {
+    --ink: var(--color-silver-tree-50);
+    --icon: var(--color-silver-tree-300);
+  }
 
-            <!-- Entered values, one of them flagged -->
-            <g fill="var(--color-silver-tree-600)">
-                <rect x="26" y="32" width="44" height="5" rx="2.5"></rect>
-                <rect x="26" y="44" width="56" height="5" rx="2.5"></rect>
-                <rect x="26" y="68" width="34" height="5" rx="2.5"></rect>
-            </g>
-            <rect x="26" y="56" width="50" height="5" rx="2.5" fill="#e2685f"
-            ></rect>
-            <circle class="nh-flag" cx="84" cy="58.5" r="4" fill="#e2685f"
-            ></circle>
+  h3 {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    border-radius: 0.875rem;
+    background: var(--color-silver-tree-700);
+    color: var(--color-silver-tree-50);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
 
-            <rect
-                class="nh-scan"
-                x="18"
-                y="28"
-                width="84"
-                height="3"
-                fill="url(#nh-scanline)"></rect>
+  ul {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Trunk from the voucher down to the shared bar. */
+  ul::before { content: ""; position: absolute; top: -2rem; left: calc(50% - 1px); height: 2rem; border-left: 2px solid var(--wire); }
+  li { position: relative; margin: 0; padding: 2.75rem 0.25rem 0; font-weight: 600; }
+  /* Long labels wrap evenly, so every label is about the same width. */
+  span { display: block; max-width: 8.5rem; margin: 0 auto; line-height: 1.35; text-wrap: balance; }
+  li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 2px solid var(--wire); }
+  li:first-child::before { left: calc(50% - 1px); }
+  li:last-child::before { right: calc(50% - 1px); }
+  li::after { content: ""; position: absolute; top: 0; left: calc(50% - 1px); height: 2rem; border-left: 2px solid var(--wire); }
 
-            <!-- Checked before it leaves the field -->
-            <circle cx="90" cy="88" r="13" fill="var(--color-silver-tree-600)"
-            ></circle>
-            <path
-                class="nh-draw"
-                d="M84 88 l4.5 4.5 l8.5 -10"
-                stroke="var(--color-silver-tree-50)"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"></path>
-        </svg>
+  svg {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 0.75rem;
+    fill: none;
+    stroke: var(--icon);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
-        <span
-            class={`${tagClasses} bg-silver-tree-200 text-silver-tree-800 dark:bg-silver-tree-800 dark:text-silver-tree-100`}
-            >Accuracy</span
-        >
-        <h3 class={headingClasses}>Fewer data entry errors</h3>
-        <p class={bodyClasses}>
-            Controlled vocabularies and taxon lookups keep entries consistent
-            and reduce typos while the specimen is still in hand.
-        </p>
-    </article>
+  @container (max-width: 46rem) {
+    span { font-size: 0.875rem; }
+  }
 
-    <article class={cardClasses}>
-        <svg
-            class={glyphClasses}
-            viewBox="0 0 120 120"
-            fill="none"
-            aria-hidden="true"
-        >
-            <defs>
-                <radialGradient id="nh-hub" cx="50%" cy="50%">
-                    <stop offset="0%" stop-color="var(--color-silver-tree-400)"
-                    ></stop>
-                    <stop
-                        offset="100%"
-                        stop-color="var(--color-silver-tree-700)"></stop>
-                </radialGradient>
-            </defs>
-
-            <rect
-                x="14"
-                y="18"
-                width="92"
-                height="84"
-                rx="14"
-                fill={frameFill}
-                fill-opacity="0.18"
-                stroke={frameStroke}
-                stroke-width="2"
-                stroke-opacity="0.7"></rect>
-
-            <!--
-                Drawn at full size, then scaled about the centre to sit inside
-                the shared frame. Stroke widths are pre-divided by 0.76 so the
-                lines match the other glyphs once scaled. The packet paths in
-                landing.css are expressed in this group's own coordinates, so
-                they scale with it.
-            -->
-            <g transform="translate(60 60) scale(0.76) translate(-60 -60)">
-                <g
-                    stroke="var(--color-silver-tree-400)"
-                    stroke-width="2.4"
-                    stroke-linecap="round"
-                    opacity="0.75"
-                >
-                    <path d="M 60 60 C 60 34, 44 26, 26 26"></path>
-                    <path d="M 60 60 C 60 34, 76 26, 94 26"></path>
-                    <path d="M 60 60 C 60 86, 44 94, 26 94"></path>
-                    <path d="M 60 60 C 60 86, 76 94, 94 94"></path>
-                </g>
-
-                <!-- Photograph -->
-                <g transform="translate(26 26)">
-                    <rect
-                        x="-13"
-                        y="-11"
-                        width="26"
-                        height="22"
-                        rx="5"
-                        fill="#f0a832"></rect>
-                    <circle cx="-4" cy="-2" r="3.4" fill="#fff6e0"></circle>
-                    <path d="M-12 8 l8 -8 l6 5 l5 -4 l6 7 z" fill="#8f5b10"
-                    ></path>
-                </g>
-
-                <!-- Audio -->
-                <g transform="translate(94 26)">
-                    <rect
-                        x="-13"
-                        y="-11"
-                        width="26"
-                        height="22"
-                        rx="5"
-                        fill="#7c72d8"></rect>
-                    <g
-                        stroke="#efeeff"
-                        stroke-width="3.2"
-                        stroke-linecap="round"
-                    >
-                        <path d="M-7 -3 v6"></path>
-                        <path d="M-2.5 -7 v14"></path>
-                        <path d="M2 -4.5 v9"></path>
-                        <path d="M6.5 -2 v4"></path>
-                    </g>
-                </g>
-
-                <!-- Field note -->
-                <g transform="translate(26 94)">
-                    <rect
-                        x="-13"
-                        y="-11"
-                        width="26"
-                        height="22"
-                        rx="5"
-                        fill="#3f9fd6"></rect>
-                    <g
-                        stroke="#eaf6ff"
-                        stroke-width="2.9"
-                        stroke-linecap="round"
-                    >
-                        <path d="M-6 -4 h12"></path>
-                        <path d="M-6 1 h12"></path>
-                        <path d="M-6 6 h7"></path>
-                    </g>
-                </g>
-
-                <!-- Tissue sample -->
-                <g transform="translate(94 94)">
-                    <rect
-                        x="-13"
-                        y="-11"
-                        width="26"
-                        height="22"
-                        rx="5"
-                        fill="#2f9e7d"></rect>
-                    <path
-                        d="M-3 -7 v5 l-4 7 a5 5 0 0 0 4.4 7.2 h5.2 A5 5 0 0 0 7 -2 l-4 -5 v-5 z"
-                        transform="translate(0 -1) scale(0.8)"
-                        fill="#e4fff5"></path>
-                </g>
-
-                <circle cx="60" cy="60" r="19" fill="url(#nh-hub)"></circle>
-                <circle
-                    class="nh-orbit"
-                    cx="60"
-                    cy="60"
-                    r="25"
-                    stroke="var(--color-golden-grass-400)"
-                    stroke-width="2.1"
-                    stroke-dasharray="6 12"
-                    fill="none"></circle>
-                <g
-                    stroke="var(--color-silver-tree-50)"
-                    stroke-width="2.9"
-                    stroke-linecap="round"
-                >
-                    <path d="M53 55 h14"></path>
-                    <path d="M53 61 h14"></path>
-                    <path d="M53 67 h8"></path>
-                </g>
-
-                <!--
-                    Kept at the origin: the offset-path in landing.css supplies
-                    the position, so a cx/cy here would be added to it and throw
-                    the packet off the spoke.
-                -->
-                <circle class="nh-packet nh-packet-a" r="3.2" fill="#f0a832"
-                ></circle>
-                <circle class="nh-packet nh-packet-b" r="3.2" fill="#7c72d8"
-                ></circle>
-                <circle class="nh-packet nh-packet-c" r="3.2" fill="#3f9fd6"
-                ></circle>
-                <circle class="nh-packet nh-packet-d" r="3.2" fill="#2f9e7d"
-                ></circle>
-            </g>
-        </svg>
-
-        <span
-            class={`${tagClasses} bg-golden-grass-200 text-golden-grass-900 dark:bg-golden-grass-900 dark:text-golden-grass-100`}
-            >Provenance</span
-        >
-        <h3 class={headingClasses}>Media stays with the record</h3>
-        <p class={bodyClasses}>
-            Photographs, audio, and video attach to the specimen, site, event,
-            or narrative they document, so nothing is orphaned in a camera
-            folder with only a timestamp to identify it.
-        </p>
-    </article>
-
-    <article class={cardClasses}>
-        <svg
-            class={glyphClasses}
-            viewBox="0 0 120 120"
-            fill="none"
-            aria-hidden="true"
-        >
-            <defs>
-                <linearGradient id="nh-bar-1" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="var(--color-silver-tree-600)"
-                    ></stop>
-                    <stop
-                        offset="100%"
-                        stop-color="var(--color-silver-tree-400)"></stop>
-                </linearGradient>
-                <linearGradient id="nh-bar-2" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="var(--color-silver-tree-500)"
-                    ></stop>
-                    <stop offset="100%" stop-color="#3f9fd6"></stop>
-                </linearGradient>
-                <linearGradient id="nh-bar-3" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#2f9e7d"></stop>
-                    <stop
-                        offset="100%"
-                        stop-color="var(--color-golden-grass-400)"></stop>
-                </linearGradient>
-                <linearGradient id="nh-bar-4" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="var(--color-golden-grass-500)"
-                    ></stop>
-                    <stop offset="100%" stop-color="#f0a832"></stop>
-                </linearGradient>
-            </defs>
-
-            <rect
-                x="14"
-                y="18"
-                width="92"
-                height="84"
-                rx="14"
-                fill={frameFill}
-                fill-opacity="0.18"
-                stroke={frameStroke}
-                stroke-width="2"
-                stroke-opacity="0.7"></rect>
-
-            <!-- One site, reused by everything recorded against it -->
-            <path
-                d="M28 34.5 v54"
-                stroke="var(--color-silver-tree-500)"
-                stroke-width="1.6"
-                stroke-dasharray="3 5"
-                opacity="0.8"></path>
-
-            <g>
-                <circle
-                    cx="28"
-                    cy="34.5"
-                    r="4.5"
-                    fill="var(--color-silver-tree-600)"></circle>
-                <rect
-                    class="nh-stack-bar"
-                    x="38"
-                    y="30"
-                    width="56"
-                    height="9"
-                    rx="4.5"
-                    fill="url(#nh-bar-1)"></rect>
-            </g>
-            <g>
-                <circle cx="28" cy="52.5" r="4.5" fill="#3f9fd6"></circle>
-                <rect
-                    class="nh-stack-bar nh-stack-bar-2"
-                    x="38"
-                    y="48"
-                    width="46"
-                    height="9"
-                    rx="4.5"
-                    fill="url(#nh-bar-2)"></rect>
-            </g>
-            <g>
-                <circle cx="28" cy="70.5" r="4.5" fill="#2f9e7d"></circle>
-                <rect
-                    class="nh-stack-bar nh-stack-bar-3"
-                    x="38"
-                    y="66"
-                    width="58"
-                    height="9"
-                    rx="4.5"
-                    fill="url(#nh-bar-3)"></rect>
-            </g>
-            <g>
-                <circle
-                    cx="28"
-                    cy="88.5"
-                    r="4.5"
-                    fill="var(--color-golden-grass-500)"></circle>
-                <rect
-                    class="nh-stack-bar nh-stack-bar-4"
-                    x="38"
-                    y="84"
-                    width="38"
-                    height="9"
-                    rx="4.5"
-                    fill="url(#nh-bar-4)"></rect>
-            </g>
-        </svg>
-
-        <span
-            class={`${tagClasses} bg-silver-tree-200 text-silver-tree-800 dark:bg-silver-tree-800 dark:text-silver-tree-100`}
-            >Depth</span
-        >
-        <h3 class={headingClasses}>Rich field data, entered once</h3>
-        <p class={bodyClasses}>
-            Localities with unlimited coordinates, collecting effort,
-            preparation details, and habitat condition are written once, then
-            reused by every specimen and event that shares them.
-        </p>
-    </article>
-
-    <article class={cardClasses}>
-        <svg
-            class={glyphClasses}
-            viewBox="0 0 120 120"
-            fill="none"
-            aria-hidden="true"
-        >
-            <defs>
-                <radialGradient id="nh-model" cx="50%" cy="50%">
-                    <stop offset="0%" stop-color="var(--color-silver-tree-400)"
-                    ></stop>
-                    <stop
-                        offset="100%"
-                        stop-color="var(--color-silver-tree-700)"></stop>
-                </radialGradient>
-            </defs>
-
-            <rect
-                x="14"
-                y="18"
-                width="92"
-                height="84"
-                rx="14"
-                fill={frameFill}
-                fill-opacity="0.18"
-                stroke={frameStroke}
-                stroke-width="2"
-                stroke-opacity="0.7"></rect>
-
-            <!-- A specimen image, read as bands of color -->
-            <rect
-                x="24"
-                y="30"
-                width="33"
-                height="62"
-                rx="6"
-                fill="var(--color-silver-tree-500)"
-                fill-opacity="0.22"></rect>
-            <g>
-                <rect x="26" y="32" width="9" height="18" rx="3" fill="#f0a832"
-                ></rect>
-                <rect x="36" y="32" width="9" height="18" rx="3" fill="#e2685f"
-                ></rect>
-                <rect x="46" y="32" width="9" height="18" rx="3" fill="#8f5b10"
-                ></rect>
-                <rect x="26" y="52" width="9" height="18" rx="3" fill="#3f9fd6"
-                ></rect>
-                <rect x="36" y="52" width="9" height="18" rx="3" fill="#2f9e7d"
-                ></rect>
-                <rect x="46" y="52" width="9" height="18" rx="3" fill="#7c72d8"
-                ></rect>
-                <rect
-                    x="26"
-                    y="72"
-                    width="9"
-                    height="18"
-                    rx="3"
-                    fill="var(--color-silver-tree-600)"></rect>
-                <rect
-                    x="36"
-                    y="72"
-                    width="9"
-                    height="18"
-                    rx="3"
-                    fill="var(--color-golden-grass-500)"></rect>
-                <rect
-                    x="46"
-                    y="72"
-                    width="9"
-                    height="18"
-                    rx="3"
-                    fill="var(--color-silver-tree-400)"></rect>
-            </g>
-
-            <!-- Read by a model -->
-            <path
-                d="M59 60 h4"
-                stroke="var(--color-silver-tree-500)"
-                stroke-width="1.8"
-                stroke-dasharray="3 4"
-                stroke-linecap="round"></path>
-            <circle cx="74" cy="60" r="7" fill="url(#nh-model)"></circle>
-            <circle
-                class="nh-orbit"
-                cx="74"
-                cy="60"
-                r="11"
-                stroke="var(--color-golden-grass-400)"
-                stroke-width="1.6"
-                stroke-dasharray="5 10"
-                fill="none"></circle>
-
-            <!-- Resolving into a pattern -->
-            <g
-                stroke="var(--color-silver-tree-500)"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                opacity="0.85"
-            >
-                <path d="M81 60 h7"></path>
-                <path d="M88 36 V84"></path>
-                <path d="M88 36 h7"></path>
-                <path d="M88 60 h7"></path>
-                <path d="M88 84 h7"></path>
-            </g>
-            <circle class="nh-flag" cx="95" cy="36" r="4" fill="#f0a832"
-            ></circle>
-            <circle
-                class="nh-flag"
-                cx="95"
-                cy="60"
-                r="4"
-                fill="#3f9fd6"
-                style="animation-delay: 0.8s"></circle>
-            <circle
-                class="nh-flag"
-                cx="95"
-                cy="84"
-                r="4"
-                fill="#2f9e7d"
-                style="animation-delay: 1.6s"></circle>
-        </svg>
-
-        <span
-            class={`${tagClasses} bg-golden-grass-200 text-golden-grass-900 dark:bg-golden-grass-900 dark:text-golden-grass-100`}
-            >Advance</span
-        >
-        <h3 class={headingClasses}>More than a paper catalog</h3>
-        <p class={bodyClasses}>
-            Real-time statistics help researchers track progress and identify
-            patterns in the data. Field supplies and preservation materials are
-            often limited, so knowing what has been collected helps prioritize
-            what to collect next.
-        </p>
-    </article>
-</div>
+  /* Beside the text, or on a phone, the branches run down the left edge. */
+  @container (max-width: 37rem) {
+    h3 { margin: 0; }
+    ul { grid-template-columns: minmax(0, 1fr); margin-top: 0; padding-top: 0.75rem; }
+    ul::before { top: 0; left: 2rem; height: 0.75rem; }
+    li { display: flex; align-items: center; gap: 1rem; padding: 0.875rem 0 0.875rem 4.25rem; text-align: left; }
+    li::before, li:first-child::before { top: 0; bottom: 0; left: 2rem; right: auto; border-top: 0; border-left: 2px solid var(--wire); }
+    li:last-child::before { right: auto; bottom: 50%; }
+    li::after { top: calc(50% - 1px); left: 2rem; width: 1.5rem; height: 0; border-left: 0; border-top: 2px solid var(--wire); }
+    span { max-width: none; margin: 0; font-size: 1.0625rem; }
+    svg { flex: none; width: 2.25rem; height: 2.25rem; margin: 0; }
+  }
+</style>

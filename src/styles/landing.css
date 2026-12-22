@@ -374,13 +374,63 @@
   transform: scale(1.06);
 }
 
+/* ------------------------------------------------------- section bands ---- */
+
+/* Two quiet tones alternate down the page. The deep band marks the two places
+   that should stand out. Each band also sets the card tone that reads on it. */
+.nh-band {
+  --nh-card: var(--color-silver-tree-50);
+  background-color: var(--color-silver-tree-100);
+}
+
+.nh-band-alt {
+  --nh-card: var(--color-silver-tree-100);
+  background-color: var(--color-silver-tree-50);
+}
+
+.nh-band-deep {
+  background-color: var(--color-silver-tree-950);
+}
+
+:root[data-theme="dark"] .nh-band {
+  --nh-card: var(--color-silver-tree-900);
+  background-color: var(--color-silver-tree-950);
+}
+
+:root[data-theme="dark"] .nh-band-alt {
+  --nh-card: var(--color-silver-tree-950);
+  background-color: var(--color-silver-tree-900);
+}
+
+:root[data-theme="dark"] .nh-band-deep {
+  background-color: var(--color-silver-tree-800);
+}
+
+.nh-card {
+  border: 1px solid
+    color-mix(in srgb, var(--color-silver-tree-300) 70%, transparent);
+  background-color: var(--nh-card);
+}
+
+:root[data-theme="dark"] .nh-card {
+  border-color: color-mix(
+    in srgb,
+    var(--color-silver-tree-700) 70%,
+    transparent
+  );
+}
+
 /* ------------------------------------------------------------ headings ---- */
 
-.nh-letter {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(0.18em);
-  animation: nh-letter-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* Hero entrance. The wordmark rises alone, then everything else follows in
+   order with the same distance and easing as `.nh-reveal`, so the hero and the
+   sections below move as one page. */
+.nh-enter {
+  animation: nh-enter 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nh-enter-after {
+  animation-delay: calc(1.1s + var(--nh-step, 0) * 180ms);
 }
 
 .nh-underline {
@@ -861,10 +911,10 @@
   }
 }
 
-@keyframes nh-letter-in {
-  to {
-    opacity: 1;
-    transform: none;
+@keyframes nh-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
 }
 
@@ -1041,7 +1091,7 @@
   .nh-blob,
   .nh-hero-photo,
   .nh-mote,
-  .nh-letter,
+  .nh-enter,
   .nh-scan,
   .nh-flag,
   .nh-draw,
@@ -1050,11 +1100,6 @@
   .nh-orbit,
   .nh-panel-in {
     animation: none !important;
-  }
-
-  .nh-letter {
-    opacity: 1;
-    transform: none;
   }
 
   .nh-draw {
@@ -1079,7 +1124,7 @@
 html[data-motion="reduce"] .nh-blob,
 html[data-motion="reduce"] .nh-hero-photo,
 html[data-motion="reduce"] .nh-mote,
-html[data-motion="reduce"] .nh-letter,
+html[data-motion="reduce"] .nh-enter,
 html[data-motion="reduce"] .nh-scan,
 html[data-motion="reduce"] .nh-flag,
 html[data-motion="reduce"] .nh-draw,
@@ -1088,11 +1133,6 @@ html[data-motion="reduce"] .nh-stack-bar,
 html[data-motion="reduce"] .nh-orbit,
 html[data-motion="reduce"] .nh-panel-in {
   animation: none !important;
-}
-
-html[data-motion="reduce"] .nh-letter {
-  opacity: 1;
-  transform: none;
 }
 
 html[data-motion="reduce"] .nh-draw {
